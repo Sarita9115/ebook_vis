@@ -1,9 +1,25 @@
-"""Proceso del equipo 3. Las tareas quedan pendientes hasta conectar los datos."""
+"""Proceso del equipo 3: ingesta → plata → oro → validación → catálogo.
+
+Cada paso llama a `pipelines/comun/proceso.py`, que recorre los subtemas listados en
+`pipelines/3/__init__.py`. Para sumar un subtema, escribe su módulo en `pipelines/3/` y agrégalo a esa lista.
+"""
 
 from datetime import datetime
 
 from airflow import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.operators.python import PythonOperator
+
+EQUIPO = 3
+
+
+def _paso(nombre):
+    def _ejecutar(**_):
+        from pipelines.comun import proceso  # se importa aquí para no frenar la lectura del DAG
+
+        getattr(proceso, nombre)(EQUIPO)
+
+    return _ejecutar
+
 
 with DAG(
     dag_id="equipo_3",
@@ -12,9 +28,7 @@ with DAG(
     catchup=False,
     tags=["equipo-3"],
 ) as dag:
-    ingesta = EmptyOperator(task_id="ingesta")
-    plata = EmptyOperator(task_id="plata")
-    oro = EmptyOperator(task_id="oro")
-    validacion = EmptyOperator(task_id="validacion")
-    catalogo = EmptyOperator(task_id="catalogo")
+    ingesta, plata, oro, validacion, catalogo = (
+        PythonOperator(task_id=t, python_callable=_paso(t)) for t in ("ingesta", "plata", "oro", "validacion", "catalogo")
+    )
     ingesta >> plata >> oro >> validacion >> catalogo

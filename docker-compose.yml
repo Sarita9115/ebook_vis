@@ -58,6 +58,15 @@ services:
       AIRFLOW__CORE__FERNET_KEY: ${FERNET_KEY}
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/airflow
       AIRFLOW_PASSWORD: ${AIRFLOW_PASSWORD}
+      PYTHONPATH: /opt/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: boto3 openpyxl beautifulsoup4 lxml
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     entrypoint: /bin/bash
     command:
       - -c
@@ -84,6 +93,8 @@ services:
       - "8080:8080"
     volumes:
       - ./dags:/opt/airflow/dags:ro
+      - ./pipelines:/opt/airflow/pipelines:ro
+      - ./catalog:/opt/airflow/catalog:ro
 
   airflow-scheduler:
     image: apache/airflow:2.10.4
@@ -94,6 +105,8 @@ services:
     command: scheduler
     volumes:
       - ./dags:/opt/airflow/dags:ro
+      - ./pipelines:/opt/airflow/pipelines:ro
+      - ./catalog:/opt/airflow/catalog:ro
 
 volumes:
   postgres_data:
