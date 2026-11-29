@@ -37,9 +37,11 @@ def figura(datos) -> go.Figure:
 
     d = datos.copy()
     d["fecha"] = pd.to_datetime(d["fecha"])
+    d["fecha_texto"] = [f.strftime("%Y-%m-%d" if p == "dia" else "%Y-%m" if p == "mes" else "%Y")
+                         for f, p in zip(d["fecha"], d["precision"])]
     maximo = float(d["estudiantes"].max()) if d["estudiantes"].notna().any() else 1.0
     sizeref = 2.0 * maximo / (PX_MAX ** 2)
-    hover = ("<b>%{customdata[0]}</b><br>%{x|%d %b %Y} · %{customdata[3]}<br>Estudiantes: %{customdata[1]}"
+    hover = ("<b>%{customdata[0]}</b><br>%{customdata[4]} · %{customdata[3]}<br>Estudiantes: %{customdata[1]}"
              "<br>%{customdata[2]}<extra></extra>")
 
     fig = go.Figure()
@@ -54,14 +56,14 @@ def figura(datos) -> go.Figure:
                 marker=dict(size=con["estudiantes"], sizemode="area", sizeref=sizeref, sizemin=8,
                             color=color, opacity=0.8, line=dict(width=1, color="white")),
                 text=[f"{int(v)}" for v in con["estudiantes"]], textposition="middle right",
-                customdata=list(zip(con["titulo"], con["estudiantes"].astype(int), con["nota"], con["lugar"])),
+                customdata=list(zip(con["titulo"], con["estudiantes"].astype(int), con["nota"], con["lugar"], con["fecha_texto"])),
                 hovertemplate=hover,
             ))
         if not sin.empty:
             fig.add_trace(go.Scatter(
                 x=sin["fecha"], y=sin["tipo"], mode="markers", name=tipo, legendgroup=tipo, showlegend=con.empty,
                 marker=dict(size=14, symbol="diamond-open", color=color, line=dict(width=2, color=color)),
-                customdata=list(zip(sin["titulo"], ["sin cifra publicada"] * len(sin), sin["nota"], sin["lugar"])),
+                customdata=list(zip(sin["titulo"], ["sin cifra publicada"] * len(sin), sin["nota"], sin["lugar"], sin["fecha_texto"])),
                 hovertemplate=hover,
             ))
 
@@ -73,7 +75,7 @@ def figura(datos) -> go.Figure:
         margin=dict(l=20, r=30, t=70, b=130), height=420, width=1000, plot_bgcolor="white",
         annotations=[dict(
             x=0, y=-0.44, xref="paper", yref="paper", xanchor="left", showarrow=False, align="left",
-            text="El área del círculo es proporcional al número de estudiantes que reporta la fuente. El rombo marca un evento sin cifra publicada.",
+            text="El área indica estudiantes; el rombo indica ausencia de conteo. Los premios no se suman como estudiantes.<br>Fechas parciales: inicio del mes/año sólo para posicionar el punto.",
             font=dict(size=11, color="#555"),
         )],
     )

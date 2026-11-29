@@ -132,6 +132,8 @@ PAGINAS = {
 
 
 def enlace(equipo: str, slug: str) -> str:
+    if equipo == "1" and any(c["equipo"] == "1" and any(s == slug for s, _ in c["subtemas"]) for c in CAPITULOS):
+        return f"/1/{slug}"
     return PAGINAS.get((equipo, slug), f"/v/{equipo}/{slug}")
 
 

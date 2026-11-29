@@ -12,18 +12,11 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-_DATOS_BASE = [
-    {"programa": "Robótica Computacional", "tsu": "Mantenimiento y Programación de Robots", "ingenieria": "Ingeniería en Robótica Computacional", "modalidad": "Oferta vigente; modalidad no indicada en el resumen", "fecha_hito": "2022-11-01", "hito": "Acreditación CIEES (noviembre de 2022)"},
-    {"programa": "Ciberseguridad", "tsu": "Redes", "ingenieria": "Ingeniería en Ciberseguridad", "modalidad": "Modalidad mixta anunciada; ficha también muestra presencial", "fecha_hito": "2022-03-15", "hito": "Anuncio de apertura para el ciclo 2022-2023"},
-    {"programa": "Ciencia de Datos e Inteligencia Artificial", "tsu": "Ciencia de Datos", "ingenieria": "Ingeniería en Datos e Inteligencia Artificial", "modalidad": "Oferta vigente; modalidad no indicada en el resumen", "fecha_hito": "", "hito": "Oferta vigente en el portal institucional"},
-    {"programa": "Sistemas Embebidos Computacionales", "tsu": "Microcontroladores", "ingenieria": "Ingeniería en Sistemas Embebidos Computacionales", "modalidad": "Oferta vigente; modalidad no indicada en el resumen", "fecha_hito": "", "hito": "Oferta vigente en el portal institucional"},
-]
-
 
 def figura(datos=None) -> go.Figure:
     """Construye la matriz de carreras/doble titulación y la línea de hitos."""
     if datos is None or (hasattr(datos, "empty") and datos.empty):
-        df = pd.DataFrame(_DATOS_BASE)
+        raise ValueError("Se requiere la tabla de oro publicada; no hay datos de respaldo.")
     else:
         df = datos.copy() if hasattr(datos, "copy") else pd.DataFrame(datos)
         requeridas = {"programa", "tsu", "ingenieria", "modalidad", "fecha_hito", "hito"}
@@ -48,7 +41,7 @@ def figura(datos=None) -> go.Figure:
             marker=dict(size=15, color=["#0F766E" if "Acreditación" in str(h) else "#6D28D9" for h in hitos["hito"]]),
             text=hitos["hito"], textposition="top center", textfont=dict(size=10),
             customdata=hitos[["programa", "modalidad"]].to_numpy(),
-            hovertemplate="%{x|%d %b %Y}<br><b>%{text}</b><br>Programa: %{customdata[0]}<br>Modalidad: %{customdata[1]}<extra></extra>",
+            hovertemplate="<b>%{text}</b><br>Programa: %{customdata[0]}<br>Modalidad: %{customdata[1]}<extra></extra>",
             showlegend=False,
         ), row=1, col=1)
     fig.add_trace(go.Table(
