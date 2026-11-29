@@ -1,0 +1,82 @@
+[
+  {
+    "archivo": "702825003373.pdf",
+    "dataset": "censo_2010",
+    "enlace": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825003373",
+    "fuente": "INEGI CPV 2010",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 13230365,
+    "sha256": "a4c644f7157db6d909b4694d3915e1c23507c8bd4260233d5104022ff0edecbd",
+    "objeto": "3/censo_2010/fecha=2026-11-22/702825003373.pdf"
+  },
+  {
+    "archivo": "702825198046.pdf",
+    "dataset": "censo_2020",
+    "enlace": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198046",
+    "fuente": "INEGI CPV 2020",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 18028559,
+    "sha256": "1f5945fc7114e32931d51ebba1314e6081049f4d48d3ac0e71793d58837c9ec9",
+    "objeto": "3/censo_2020/fecha=2026-11-22/702825198046.pdf"
+  },
+  {
+    "archivo": "data-2026-11-22.csv",
+    "dataset": "conapo_municipios",
+    "enlace": "https://www.datos.gob.mx/dataset/proyecciones-de-poblacion/resource/3c3092be-583e-4490-8c23-67ef9a64b198",
+    "fuente": "CONAPO reconstrucciones y proyecciones municipales 1990–2040",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 39688081,
+    "sha256": "b43b7bd4b83a1686e6ed32238e069fd151312504bca7e15d9158f6524717111d",
+    "objeto": "3/conapo_municipios/fecha=2026-11-22/data-2026-11-22.csv"
+  },
+  {
+    "archivo": "conjunto_de_datos_eic2025_105_csv.zip",
+    "dataset": "eic_2025",
+    "enlace": "https://www.inegi.org.mx/programas/eic/2025/",
+    "fuente": "INEGI EIC 2025",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 8292782,
+    "sha256": "e6ad7e8f8661f414face015e50e8d95652ab07442e912c76191eefd77defa182",
+    "objeto": "3/eic_2025/fecha=2026-11-22/conjunto_de_datos_eic2025_105_csv.zip"
+  },
+  {
+    "archivo": "0250-7161-eure-51-153-1c.pdf",
+    "dataset": "eure_2025",
+    "enlace": "https://doi.org/10.7764/eure.51.153.03",
+    "fuente": "Aguilar et al., EURE 2025",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 5909541,
+    "sha256": "fdfae87fea22cd050791867121c59a3e911f7c921386a92e52de160bdfdd1b84",
+    "objeto": "3/eure_2025/fecha=2026-11-22/0250-7161-eure-51-153-1c.pdf"
+  },
+  {
+    "archivo": "municipios_yucatan_generalizados.geojson",
+    "dataset": "geometria_municipal",
+    "enlace": "https://github.com/MacWilliXD/INEGI-geojson/blob/main/geojson_descargas/AGEM_31.geojson",
+    "fuente": "Marco INEGI, copia pública generalizada",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 42625,
+    "sha256": "495533d55b77a04f5154fda204c6963bcca1857435b205601e6d5823807858a8",
+    "objeto": "3/geometria_municipal/fecha=2026-11-22/municipios_yucatan_generalizados.geojson"
+  },
+  {
+    "archivo": "estados_peninsula_generalizados.geojson",
+    "dataset": "geometria_estatal",
+    "enlace": "https://www.inegi.org.mx/temas/mg/",
+    "fuente": "Marco INEGI, copia generalizada del paquete anterior",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 7584,
+    "sha256": "0a44089d4e54295224e412b43d72ea5f9dfd5b11883651c8c7d90b56a8982e35",
+    "objeto": "3/geometria_estatal/fecha=2026-11-22/estados_peninsula_generalizados.geojson"
+  },
+  {
+    "archivo": "eic_tasas_peninsula.csv",
+    "dataset": "eic_tasas",
+    "enlace": "https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=Poblacion_Poblacion_03_304f9bc3-c135-4a2c-9600-8d27b69fa256",
+    "fuente": "INEGI EIC 2025, transcripción tabulado tasas 2020–2025",
+    "fecha_obtencion": "2026-11-28",
+    "bytes": 44,
+    "sha256": "1c3a323f49a1e9673db65e3a82294644972f1c42bd033fa42e9de4029852386f",
+    "objeto": "3/eic_tasas/fecha=2026-11-28/eic_tasas_peninsula.csv"
+  }
+]
