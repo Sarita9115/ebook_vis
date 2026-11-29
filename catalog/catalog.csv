@@ -36,12 +36,19 @@ equipo,subtema,viz_id,papel,enlace,valor_referencia,tolerancia,streaming,estado
 2,"Cada tipo de negocio situado en cada reserva natural",2.negocios_en_reservas,secundaria,http://sig.conanp.gob.mx/website/pagsig/info_shape.htm,,,no,borrador
 2,"Los ecosistemas que protege la península",2.ecosistemas,primaria,https://www.datos.gob.mx/dataset/informacion_monitoreo_evaluacion_para_conservacion/resource/fd923799-1d5b-4a34-91f7-f66d7440a118,40,0,no,validado_con_alcance
 2,"Los ecosistemas que protege la península",2.ecosistemas,secundaria,https://historico.datos.gob.mx/busca/dataset/simec/resource/489f051b-8d8a-4d86-8c00-7f03949e70dd,"Calakmul: 723,185 ha en SIMEC frente a 728,909 ha en el CSV de CONANP. El CSV trae 3 ANP más que SIMEC (Chunyaxché, Felipe Carrillo Puerto, Arrecifes del Golfo de México-Sur). Se registra la discrepancia.",No aplica (contexto de contraste),no,validado_con_alcance
-3,"Crecimiento poblacional y densidad territorial",3.crecimiento_densidad,,,,,,pendiente
-3,"Ranking porcentual del crecimiento poblacional de los estados de México",3.ranking_crecimiento,,,,,,pendiente
+3,Crecimiento poblacional y densidad territorial,3.crecimiento_densidad,primaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198046,1335.1,0.05,no,pendiente_validacion_servidor
+3,Crecimiento poblacional y densidad territorial,3.crecimiento_densidad,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825003373,1955577,0,no,pendiente_validacion_servidor
+3,Crecimiento poblacional en la península de Yucatán,3.ranking_crecimiento,primaria,https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=Poblacion_Poblacion_03_304f9bc3-c135-4a2c-9600-8d27b69fa256,1.4,0,no,pendiente_validacion_servidor
+3,Crecimiento poblacional en la península de Yucatán,3.ranking_crecimiento,secundaria,https://www.datos.gob.mx/dataset/proyecciones-de-poblacion/resource/3c3092be-583e-4490-8c23-67ef9a64b198,1.241172,0.000001,no,pendiente_validacion_servidor
+3,Crecimiento poblacional en la península de Yucatán,3.ranking_crecimiento,secundaria,https://www.inegi.org.mx/temas/mg/,3,0,no,pendiente_validacion_servidor
 3,"Natalidad y crecimiento poblacional de los municipios de Yucatán",3.natalidad,primaria,https://riisp.insp.mx/nada/files_nesstar/SINAC_Nacimientos/base/Base_Sinac_2008_2023.zip,,,no,pendiente
 3,"Natalidad y crecimiento poblacional de los municipios de Yucatán",3.natalidad,secundaria,https://www.geoboundaries.org/api/current/gbOpen/MEX/ADM2/,,,no,pendiente
-3,"Municipios con mayor concentración de población joven",3.poblacion_joven,,,,,,pendiente
-3,"Expansión urbana en Mérida",3.expansion_merida,,,,,,pendiente
+3,Municipios con mayor concentración de población joven,3.poblacion_joven,primaria,https://www.datos.gob.mx/dataset/proyecciones-de-poblacion/resource/3c3092be-583e-4490-8c23-67ef9a64b198,627901,0,no,pendiente_validacion_servidor
+3,Municipios con mayor concentración de población joven,3.poblacion_joven,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198046,995129,0,no,pendiente_validacion_servidor
+3,Municipios con mayor concentración de población joven,3.poblacion_joven,secundaria,https://github.com/MacWilliXD/INEGI-geojson/blob/main/geojson_descargas/AGEM_31.geojson,106,0,no,pendiente_validacion_servidor
+3,Expansión urbana en Mérida,3.expansion_merida,primaria,https://doi.org/10.7764/eure.51.153.03,42186.63,0.005,no,pendiente_validacion_servidor
+3,Expansión urbana en Mérida,3.expansion_merida,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198046,995129,0,no,pendiente_validacion_servidor
+3,Expansión urbana en Mérida,3.expansion_merida,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825003373,1955577,0,no,pendiente_validacion_servidor
 3,"Comparativa de población alfabetizada en los municipios de Yucatán",3.alfabetizacion,,,,,,pendiente
 3,"Evolución de la población con educación superior",3.educacion_superior,primaria,,79353,0,no,figura lista; falta validar
 3,"Evolución de la población con educación superior",3.educacion_superior,secundaria,https://anuario.anuies.mx/index.php,93345,0,no,figura lista; falta validar
