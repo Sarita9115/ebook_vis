@@ -51,7 +51,7 @@ def figura(datos=None) -> go.Figure:
     fig.update_layout(
         title=dict(text="Financiamiento e infraestructura de la UPY", x=0.02),
         template="plotly_white", height=570, barmode="group",
-        margin=dict(l=35, r=35, t=105, b=150), legend=dict(orientation="h", y=1.08, x=0.02),
+        margin=dict(l=35, r=35, t=145, b=150), legend=dict(orientation="h", y=1.24, x=0.02),
         annotations=list(fig.layout.annotations) + [dict(
             x=0.01, y=-0.31, xref="paper", yref="paper", showarrow=False,
             text="2026: enero-marzo. 2025: columna comparativa del documento, sin asumir igualdad de periodos. Los activos son saldos contables, no inversión ejercida ni presupuestos autorizados.",
@@ -60,4 +60,5 @@ def figura(datos=None) -> go.Figure:
     )
     fig.update_yaxes(title_text="Millones de pesos", row=1, col=1, showgrid=True, gridcolor="#E2E8F0")
     fig.update_xaxes(title_text="Millones de pesos", row=1, col=2, showgrid=True, gridcolor="#E2E8F0")
+    fig.update_xaxes(range=[-140, 140], row=1, col=2)
     return fig

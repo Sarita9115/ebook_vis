@@ -44,7 +44,8 @@ def figura(datos=None) -> go.Figure:
     totales = totales.sort_values("categoria")
     fig.add_trace(go.Bar(
         x=totales["categoria"], y=totales["valor"],
-        marker_color=["#0F766E", "#14B8A6"], text=totales["valor"], textposition="outside",
+        marker_color=["#F59E0B" if tipo == "matricula_contexto" else "#0F766E" for tipo in totales["tipo"]],
+        text=totales["valor"], textposition="outside",
         customdata=totales["fuente_id"].map({"matricula": "Data México · ANUIES", "gaceta": "Gaceta SIIDETEY"}),
         hovertemplate="%{x}: %{y} estudiantes<br>Fuente: %{customdata}<extra></extra>",
         name="Matrícula reportada",
@@ -61,6 +62,7 @@ def figura(datos=None) -> go.Figure:
     anio_egreso = egresados["periodo"].max()
     total_egresados = int(egresados.loc[egresados["periodo"].eq(anio_egreso), "valor"].iloc[0])
     fig.add_annotation(x=0.84, y=0.5, xref="paper", yref="paper", showarrow=False,
+                       xanchor="center", yanchor="middle",
                        text=f"<b>{total_egresados}</b><br>egresados reportados<br>en {anio_egreso}",
                        font=dict(size=14, color="#334155"), align="center")
     fig.update_layout(

@@ -62,4 +62,7 @@ def figura(datos=None) -> go.Figure:
     )
     fig.update_yaxes(visible=False, range=[-0.4, 0.5], row=1, col=1)
     fig.update_xaxes(title_text="Fecha del hito", row=1, col=1, showgrid=True, gridcolor="#E2E8F0")
+    if not hitos.empty:
+        fig.update_xaxes(range=[hitos["fecha_hito"].min() - pd.Timedelta(days=90),
+                                hitos["fecha_hito"].max() + pd.Timedelta(days=90)], row=1, col=1)
     return fig

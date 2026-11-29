@@ -37,18 +37,18 @@ def exportar(salida, pdf=False):
                  'Trayectoria: sondeo diario de ANUIES en Data México; no datos en tiempo real.',
                  'Fechas parciales: el inicio del mes/año sólo posiciona el punto en la figura.',
                  f'Captura: `{next(iter(versiones))}`.', '']
-    for sub, d in tablas.items():
+    for indice, (sub, d) in enumerate(tablas.items()):
         fig = lector.figura(sub, d)
         # PNG evita dependencias de JavaScript en PDF; la función Plotly es compartida.
         fig.write_image(str(imagenes / (sub + ".png")), width=1450, scale=1.5)
         control = controles[controles.viz_id.eq("1." + sub)].iloc[0]
-        contenido += [f'## {sub.replace("_", " ").capitalize()}', '',
+        contenido += [f'## {fig.layout.title.text}', '',
                       f'![](figuras/{sub}.png)', '',
-                      f'Fuentes obtenidas: {d.fecha_obtencion.min()[:10]}. Responsable: Equipo 1.',
+                      f'Fuentes obtenidas (UTC): {d.fecha_obtencion.min()[:10]}. Responsable: Equipo 1.',
                       f'Control: {control.metrica} = {control.observado:g} {control.unidad}; referencia {control.referencia:g} ± {control.tolerancia:g}.', '']
         for fuente in catalogo[catalogo.dataset.eq(sub)].itertuples():
             contenido += [f'- [{fuente.papel.capitalize()} · {fuente.institucion}]({fuente.url}) · SHA-256: `{fuente.sha256[:16]}`.']
-        contenido += ['', '{{< pagebreak >}}', '']
+        contenido += ['', '{{< pagebreak >}}', ''] if indice + 1 < len(tablas) else ['']
     ruta = destino / "equipo1.qmd"
     ruta.write_text("\n".join(contenido), encoding="utf-8")
     if pdf:
