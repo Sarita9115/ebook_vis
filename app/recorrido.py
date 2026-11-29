@@ -32,7 +32,7 @@ CAPITULOS = [
         "pregunta": "¿Quién habita ese territorio y hacia dónde crece?",
         "subtemas": [
             ("crecimiento_densidad", "Crecimiento poblacional y densidad territorial"),
-            ("ranking_crecimiento", "Ranking porcentual del crecimiento poblacional de los estados de México"),
+            ("ranking_crecimiento", "Crecimiento poblacional en la península de Yucatán"),
             ("natalidad", "Natalidad y crecimiento poblacional de los municipios de Yucatán"),
             ("poblacion_joven", "Municipios con mayor concentración de población joven"),
             ("expansion_merida", "Expansión urbana en Mérida"),
