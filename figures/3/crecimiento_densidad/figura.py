@@ -19,7 +19,7 @@ def figura(datos) -> go.Figure:
        xaxis=dict(domain=[.05,.665],range=[-.6,5.68],fixedrange=True,showgrid=False,zeroline=False,tickfont=dict(size=13)),
        yaxis=dict(domain=[.18,.87],fixedrange=True,zeroline=False,gridcolor='#DCE4DA',title=dict(text='Habitantes por km²',font=dict(size=12))),
        xaxis2=dict(anchor='y2',domain=[.795,.97],range=[0,1550],tickfont=dict(size=11),gridcolor='#DCE4DA',ticksuffix=''),
-       yaxis2=dict(anchor='x2',domain=[.25,.81],range=[-.7,5.7],tickmode='array',tickvals=list(range(6)),ticktext=[],showticklabels=False,tickfont=dict(size=11),showgrid=False,zeroline=False))
+       yaxis2=dict(anchor='x2',domain=[.25,.81],range=[-.7,5.7],tickmode='array',tickvals=list(range(6)),ticktext=[],showticklabels=True,tickfont=dict(size=11),showgrid=False,zeroline=False))
     if datos is None or len(datos)==0:return fig
     d=pd.DataFrame(datos).copy(); d['anio']=pd.to_numeric(d['anio'],errors='raise');d['densidad']=pd.to_numeric(d.densidad)
     assert len(d[d.anio==2010])==len(d[d.anio==2020])==106
@@ -76,13 +76,10 @@ def figura(datos) -> go.Figure:
                 line=dict(width=3,color='#95AA9E'),marker=dict(size=[10,14],color=['#BFD6C6',BRICK if name=='Kanasín' else GREEN],line=dict(color='white',width=1)),
                 hovertemplate=f'<b>{name}</b><br>2010: {a10:,.1f} hab/km²<br>2020: {a20:,.1f} hab/km²<extra></extra>',showlegend=False))
         cards=[]
-        for j,name in enumerate(names):
-            cards.append(dict(x=.776,y=.25+(5-j)*.56/5,xref='paper',yref='paper',text=name,showarrow=False,xanchor='right',
-                  font=dict(size=11,color=INK)))
         cards.append(dict(x=.705,y=.885,xref='paper',yref='paper',showarrow=False,xanchor='left',text='<b>CAMBIO DE DENSIDAD · 2010–2020</b>',font=dict(size=14,color=INK)))
         cards.append(dict(x=.705,y=.842,xref='paper',yref='paper',showarrow=False,xanchor='left',text='Punto claro: 2010 · punto oscuro: 2020',font=dict(size=11,color=MUTE)))
         cards.append(dict(x=.035,y=.075,xref='paper',yref='paper',showarrow=False,xanchor='left',text=f'<b>YUCATÁN {year}</b> · {float(a.densidad_yucatan.iloc[0]):.1f} hab/km²   |   <b>106 municipios</b> en la fuente',font=dict(size=14,color=INK)))
-        cards.append(dict(x=.035,y=.01,xref='paper',yref='paper',showarrow=False,xanchor='left',text='Altura = densidad (hab/km²) · INEGI, censos 2010 y 2020.',font=dict(size=11,color=MUTE)))
+        cards.append(dict(x=.035,y=.01,xref='paper',yref='paper',showarrow=False,xanchor='left',text='Altura = densidad (hab/km²) · Orden fijo según el censo 2020 · INEGI.',font=dict(size=11,color=MUTE)))
         return traces,cards,names+['']*(6-len(names))
     views=[]
     for label,names in groups:
@@ -94,12 +91,12 @@ def figura(datos) -> go.Figure:
     assert ntr==42
     fig.update_layout(annotations=anns,
        yaxis=dict(range=[-105,maxdens*1.14]),
-       xaxis=dict(tickvals=list(range(6)),ticktext=names,showticklabels=True))
+       xaxis=dict(tickvals=list(range(6)),ticktext=names,showticklabels=True), yaxis2=dict(tickvals=list(range(5,-1,-1)),ticktext=names))
     fig.frames=[];menu=[]
     for j,(year,label,ns) in enumerate(views):
         frame_data,frame_anns,frame_names=view(year,label,ns)
         fig.frames+=(go.Frame(name=str(j),data=frame_data,traces=list(range(ntr)),
-                        layout=go.Layout(annotations=frame_anns,xaxis=dict(ticktext=frame_names))),)
+                        layout=go.Layout(annotations=frame_anns,xaxis=dict(ticktext=frame_names),yaxis2=dict(tickvals=list(range(5,-1,-1)),ticktext=frame_names))),)
         menu.append(dict(label=f'{year} · {label}',method='animate',args=[[str(j)],
                          dict(mode='immediate',frame=dict(duration=220,redraw=True),transition=dict(duration=160))]))
     fig.update_layout(updatemenus=[dict(type='dropdown',x=.985,xanchor='right',y=1.075,yanchor='bottom',showactive=True,

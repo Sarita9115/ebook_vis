@@ -93,13 +93,14 @@ def figura(datos)->go.Figure:
              fillcolor=fill(prop),line=dict(color='white',width=.8))
         fig.add_annotation(x=xx+.034,y=.126,xref='paper',yref='paper',text=label,showarrow=False,
              font=dict(size=10,color=MUTE),xanchor='left')
+    leyenda=list(fig.layout.annotations[-4:])
     fig.frames=[]
     for y in years:
         yr,t,r,pct,typ=get(y)
         frame=[go.Scatter(fillcolor=fill(row.porcentaje),name=str(row.municipio),text=tooltip(row),hovertemplate='%{text}<extra></extra>') for row in yr.itertuples()]
         frame.append(bubble(t));frame.extend(ranks(r))
         fig.frames+=(go.Frame(name=str(y),data=frame,traces=list(range(len(fig.data))),
-                   layout=go.Layout(annotations=annotations(y,pct,typ),yaxis2=dict(ticktext=r.municipio.to_list()))),)
+                   layout=go.Layout(annotations=annotations(y,pct,typ)+leyenda,yaxis2=dict(ticktext=r.municipio.to_list()))),)
     fig.update_layout(sliders=[dict(active=years.index(start),x=.025,y=-.062,len=.90,currentvalue=dict(prefix='Año: '),
        steps=[dict(label=str(y),method='animate',args=[[str(y)],dict(mode='immediate',frame=dict(duration=280,redraw=True),transition=dict(duration=120))]) for y in years])],
        updatemenus=[dict(type='buttons',direction='right',x=.973,y=1.088,xanchor='right',yanchor='bottom',showactive=False,
