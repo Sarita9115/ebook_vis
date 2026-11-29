@@ -118,12 +118,17 @@ def _xlsx(nombre: str) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- 4.ied_por_pais
 def oro_ied_por_pais() -> pd.DataFrame:
-    """Una fila por país de origen y año (2018-2025) con la IED neta hacia Yucatán, en millones de dólares."""
+    """Una fila por país de origen y año (2018-2025) con la IED neta hacia Yucatán, en millones de dólares.
+
+    La SE publica cada trimestre la IED acumulada en lo que va del año (1T, 1T+2T, ...): la cifra del año es la
+    del último trimestre publicado, no la suma de los trimestres.
+    """
     d = _plata("4.ied_entidad_pais_trim")
     d = d[(d.entidad_federativa == "Yucatán") & (d.pais_origen != "Total")].copy()
     trimestres = d.groupby("anio").anio_trim.nunique()
     d = d[d.anio.between(2018, 2025)]
-    g = d.groupby(["pais_origen", "anio"], as_index=False).ied_mdd.sum()
+    d = d[d.trimestre == d.groupby("anio").trimestre.transform("max")]
+    g = d[["pais_origen", "anio", "ied_mdd"]].copy()
     g = g[g.ied_mdd.abs() >= 0.005].rename(columns={"pais_origen": "pais"})
     g["pais_corto"] = g.pais.map(CORTO).fillna(g.pais)
     g["lat"] = g.pais.map(lambda p: COORD.get(p, (None, None))[0])
