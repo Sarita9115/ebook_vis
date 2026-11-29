@@ -61,7 +61,8 @@ def figura(datos=None) -> go.Figure:
         raise ValueError("Falta la serie de egreso de oro")
     anio_egreso = egresados["periodo"].max()
     total_egresados = int(egresados.loc[egresados["periodo"].eq(anio_egreso), "valor"].iloc[0])
-    fig.add_annotation(x=0.84, y=0.5, xref="paper", yref="paper", showarrow=False,
+    centro = sum(fig.data[-1].domain.x) / 2 if not sexos.empty else 0.84
+    fig.add_annotation(x=centro, y=0.5, xref="paper", yref="paper", showarrow=False,
                        xanchor="center", yanchor="middle",
                        text=f"<b>{total_egresados}</b><br>egresados reportados<br>en {anio_egreso}",
                        font=dict(size=14, color="#334155"), align="center")
@@ -76,6 +77,7 @@ def figura(datos=None) -> go.Figure:
         )],
     )
     fig.update_xaxes(title_text="Estudiantes", row=1, col=1, showgrid=True, gridcolor="#E2E8F0")
+    fig.update_xaxes(range=[0, float(programas["valor"].max()) * 1.18], row=1, col=1)
     fig.update_yaxes(title_text="", row=1, col=1)
     fig.update_yaxes(title_text="Estudiantes", row=1, col=2, showgrid=True, gridcolor="#E2E8F0")
     return fig
