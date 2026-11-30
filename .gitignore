@@ -33,5 +33,6 @@ instrucciones.md
 
 # Entorno y datos locales
 .venv/
+.test-artifacts/
 datos/
 /figures/3/datos_locales/

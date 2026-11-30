@@ -116,3 +116,8 @@ body { margin: 0; background: var(--papel); color: var(--tinta); font-family: va
 .migas a { color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; }
 .migas a:hover { color: var(--azul); }
 .historia-parte .seccion { padding-top: 48px; }
+
+/* Explorador interactivo de la balanza (4.apertura_exterior) */
+.explorar { max-width: 1100px; margin: 56px auto 0; padding: 0 20px; }
+.explorar h3 { margin: 0 0 6px; }
+.explorar p { color: var(--tinta-2); margin: 0 0 12px; }

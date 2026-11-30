@@ -75,7 +75,7 @@ CAPITULOS = [
             ("remesas_ied", "Sobres contra maletines"),
             ("ied_ranking_origen", "Un gran año no hace una tendencia"),
             ("turismo_derrama", "Mientras tanto, el turismo no se detuvo"),
-            ("apertura_exterior", "Efecto económico de la apertura al exterior"),
+            ("apertura_exterior", "La balanza con el mundo"),
         ],
     },
     {
@@ -119,6 +119,8 @@ CAPITULOS = [
 
 # Páginas que ya están registradas con su propia ruta.
 PAGINAS = {
+    ("3", "educacion_superior"): "/3/educacion_superior",
+    ("3", "instituciones_educativas"): "/3/instituciones_educativas",
     ("5", "treinta_anos"): "/5#treinta_anos",
     ("5", "pobreza_rezago"): "/5#pobreza_rezago",
     ("5", "la_casa_cambio"): "/5#la_casa_cambio",
@@ -132,6 +134,8 @@ PAGINAS = {
 
 
 def enlace(equipo: str, slug: str) -> str:
+    if equipo == "1" and any(c["equipo"] == "1" and any(s == slug for s, _ in c["subtemas"]) for c in CAPITULOS):
+        return f"/1/{slug}"
     return PAGINAS.get((equipo, slug), f"/v/{equipo}/{slug}")
 
 

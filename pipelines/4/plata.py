@@ -7,6 +7,7 @@ Plata limpia y tipa; no arma nada específico de una figura (eso es oro). Tablas
 - plata."4.ce_municipio"          Censos Económicos (INEGI): totales por municipio de Yucatán, años 2018 y 2023.
 - plata."4.ied_yucatan_trim_dm"   IED trimestral de Yucatán según la API de Data México (SE), en mdd.
 - plata."4.remesas_yucatan_dm"    Remesas anuales de Yucatán según la API de Data México (Banxico), en mdd.
+- plata."4.comercio_yucatan_dm"   Exportaciones e importaciones anuales de Yucatán (Data México, SE), en mdd.
 - plata."4.promesa_empleo_yucatan" Empleos prometidos (anuncio 2022) y registrados en el IMSS (documental).
 - plata."4.<archivo xlsx>"        cada xlsx del equipo, con el texto en doble codificación reparado.
                                   ied_por_entidad_2018_2025 conserva las 32 entidades: oro calcula el lugar
@@ -53,6 +54,7 @@ CE_2024 = "inegi/conjunto_de_datos_ce_yuc_2024_csv.zip"
 DM_IED = "datamexico/ied_yucatan_trimestral.json"
 DM_REMESAS = "datamexico/remesas_yucatan_anual.json"
 PROMESA = "documental/promesa_empleo_yucatan.json"
+DM_COMERCIO = "datamexico/comercio_exterior_yucatan.json"
 
 
 def _reparar_texto(v):
@@ -121,6 +123,21 @@ def plata_remesas_dm() -> pd.DataFrame:
                          "remesas_mdd": d["Remittance Amount"].astype(float) / 1e6}).sort_values("anio")
 
 
+def plata_comercio_dm() -> pd.DataFrame:
+    """Una fila por año: exportaciones e importaciones de Yucatán en millones de dólares, y cuántos meses tiene
+    el año (12 = año completo). La API publica el valor mensual en dólares."""
+    d = _registros_datamexico(DM_COMERCIO)
+    # "Month ID" (p. ej. 202609) si viene; si no, la etiqueta "2026-09". En los dos, el año son los 4 primeros dígitos.
+    mes = (d["Month ID"] if "Month ID" in d else d["Month"]).astype(str).str.replace("-", "")
+    d = pd.DataFrame({"mes": mes, "flujo": d["Flow"].astype(str), "valor_mdd": d["Trade Value"].astype(float) / 1e6})
+    d["anio"] = d.mes.str[:4].astype(int)
+    anual = d.pivot_table(index="anio", columns="flujo", values="valor_mdd", aggfunc="sum")
+    meses = d.groupby("anio").mes.nunique()
+    return pd.DataFrame({"anio": anual.index, "exportaciones_mdd": anual["Exports"].to_numpy(),
+                         "importaciones_mdd": anual["Imports"].to_numpy(),
+                         "meses": meses.reindex(anual.index).to_numpy()}).reset_index(drop=True)
+
+
 def plata_promesa_empleo() -> pd.DataFrame:
     """Empleos prometidos en el anuncio de 2022 y empleos formales registrados en el IMSS (fuente documental)."""
     import json
@@ -128,7 +145,7 @@ def plata_promesa_empleo() -> pd.DataFrame:
 
 
 def bronce_archivos() -> pd.DataFrame:
-    nombres = [SE_CSV, CE_2019, CE_2024, DM_IED, DM_REMESAS, PROMESA, *XLSX]
+    nombres = [SE_CSV, CE_2019, CE_2024, DM_IED, DM_REMESAS, DM_COMERCIO, PROMESA, *XLSX]
     return pd.DataFrame([{"archivo": n, "objeto": f"{comun.BUCKET}/{comun.objeto(n)}", **comun.metadatos(n)}
                          for n in nombres])
 
@@ -141,6 +158,7 @@ def construir() -> dict[str, pd.DataFrame]:
         "4.ied_yucatan_trim_dm": plata_ied_trim_dm(),
         "4.remesas_yucatan_dm": plata_remesas_dm(),
         "4.promesa_empleo_yucatan": plata_promesa_empleo(),
+        "4.comercio_yucatan_dm": plata_comercio_dm(),
         **{f"4.{Path(n).stem}": plata_xlsx(n) for n in XLSX},
     }
     comun.escribir(ESQUEMA, tablas)

@@ -79,6 +79,12 @@ META = {
                           "(cifras anuales 2018-2025)",
         institucion="Banco de México / Secretaría de Economía", responsable="Yazira Hernández Rives",
         archivos=["datamexico/remesas_yucatan_anual.json", "ied_por_entidad_2018_2025.xlsx"]),
+    "4.apertura_exterior": dict(
+        fuente_primaria="Secretaría de Economía – Data México: comercio exterior por estado (API pública), Yucatán",
+        fuente_secundaria="Secretaría de Economía – Estadística oficial de la IED por entidad federativa "
+                          "(cifras anuales 2018-2025)",
+        institucion="Secretaría de Economía", responsable="Yazira Hernández Rives",
+        archivos=["datamexico/comercio_exterior_yucatan.json", "ied_por_entidad_2018_2025.xlsx"]),
 }
 
 # Coordenadas (lat, lon) de cada país para el mapa de flujos; Mérida es el destino.
@@ -243,6 +249,20 @@ def oro_remesas_ied() -> pd.DataFrame:
     return _metadatos(d.dropna(subset=["ied_mdd"]).reset_index(drop=True), "4.remesas_ied")
 
 
+# ---------------------------------------------------------------- 4.apertura_exterior
+def oro_apertura_exterior() -> pd.DataFrame:
+    """Una fila por año completo desde 2018: lo que Yucatán vende al mundo y lo que le compra (mdd), el saldo y,
+    como escala, cuántas veces cabe la IED del año en su comercio exterior."""
+    c = _plata("4.comercio_yucatan_dm")
+    ied = _ied_anual_se()
+    d = c[(c.anio >= 2018) & (c.meses == 12)].copy()
+    d["saldo_mdd"] = d.exportaciones_mdd - d.importaciones_mdd
+    d["comercio_mdd"] = d.exportaciones_mdd + d.importaciones_mdd
+    d["ied_mdd"] = d.anio.map(ied)
+    d["veces_ied"] = d.comercio_mdd / d.ied_mdd
+    return _metadatos(d.drop(columns="meses").reset_index(drop=True), "4.apertura_exterior")
+
+
 def contexto_turismo() -> pd.DataFrame:
     """Llegadas y ocupación (SEFOTUR, nov 2025): secundaria que da cifras para el texto de la historia."""
     return _xlsx("02_llegada_turistas_ocupacion_yucatan.xlsx")
@@ -256,6 +276,7 @@ CONSTRUCTORES = {
     "4.pulso_ied": oro_pulso_ied,
     "4.promesa_resultado": oro_promesa_resultado,
     "4.remesas_ied": oro_remesas_ied,
+    "4.apertura_exterior": oro_apertura_exterior,
     CONTEXTO: contexto_turismo,
 }
 

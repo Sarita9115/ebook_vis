@@ -21,6 +21,23 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 TITULO = "Disponibilidad de instituciones educativas en Yucatán"
+
+
+# Estilo editorial del libro (el mismo papel, tipografía y paleta que el equipo 4).
+PAPEL, TINTA, TINTA_2, TINTA_3, REJILLA, TIERRA = "#FBFAF7", "#1A1A19", "#52514E", "#8A8880", "#E8E6E1", "#ECEAE4"
+AZUL, NARANJA, AGUA, ROJO, GRIS, AZUL_CLARO = "#2A78D6", "#EB6834", "#1BAF7A", "#E34948", "#C9C6BE", "#E6F0FB"
+LETRA = "'Source Sans 3', Inter, 'Helvetica Neue', Arial, sans-serif"
+LETRA_TITULO = "'Source Serif 4', Georgia, 'Times New Roman', serif"
+
+
+def _estilo(fig: go.Figure) -> go.Figure:
+    """Papel cálido, tipografía y tooltip comunes; no cambia datos ni ejes."""
+    fig.update_layout(
+        title=dict(text=TITULO, x=0.01, xanchor="left", y=0.98, yanchor="top", font=dict(family=LETRA_TITULO, size=22, color=TINTA)),
+        paper_bgcolor=PAPEL, plot_bgcolor=PAPEL, width=None, font=dict(family=LETRA, size=13, color=TINTA_2),
+        hoverlabel=dict(bgcolor="white", bordercolor=REJILLA, font=dict(family=LETRA, size=13, color=TINTA)),
+    )
+    return fig
 CENTRO_MERIDA = dict(lat=20.975, lon=-89.62)
 CELDA = 0.008  # grados; ~850 m
 PX_MAX = 46
@@ -86,7 +103,7 @@ def figura(datos, estilo_mapa: str = "carto-positron") -> go.Figure:
         con_colonia = sub[~sub["colonia"].astype(str).str.upper().str.strip().isin(SIN_COLONIA)]
         top = con_colonia["colonia"].astype(str).str.title().value_counts().head(10).sort_values()
         fig.add_trace(go.Bar(
-            x=top.values, y=top.index, orientation="h", marker_color="#2f6f6f", name=ETIQUETAS[fuente],
+            x=top.values, y=top.index, orientation="h", marker_color="#1BAF7A", name=ETIQUETAS[fuente],
             text=[f"{v:,}" for v in top.values], textposition="outside", showlegend=False,
             hovertemplate="%{y}: %{x} instituciones<extra></extra>", visible=(i == 0),
         ), row=1, col=2)
@@ -111,7 +128,7 @@ def figura(datos, estilo_mapa: str = "carto-positron") -> go.Figure:
         ],
         margin=dict(l=10, r=20, t=110, b=60), height=640, width=1180,
     )
-    return fig
+    return _estilo(fig)
 
 
 def _nota(fuente: str, n: int) -> str:
