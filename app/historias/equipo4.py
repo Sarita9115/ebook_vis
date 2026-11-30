@@ -1,4 +1,4 @@
-"""Equipo 4 · Inversión extranjera en Yucatán: una historia en siete partes, cada una en su página.
+"""Equipo 4 · Inversión extranjera en Yucatán: una historia en ocho partes, cada una en su página.
 
 Cada parte se muestra en la ficha de su subtema, /v/4/{subtema}, la misma que enlaza el menú de la portada.
 
@@ -34,7 +34,7 @@ def _modulo(ruta: Path, nombre: str):
 oro = _modulo(RAIZ / "pipelines" / "4" / "oro.py", "equipo4_oro")
 FIG = {s: _modulo(RAIZ / "figures" / "4" / s / "figura.py", f"equipo4_{s}")
        for s in ("ied_por_pais", "ied_ranking_origen", "turismo_derrama", "censos_economicos", "pulso_ied",
-                 "promesa_resultado", "remesas_ied")}
+                 "promesa_resultado", "remesas_ied", "apertura_exterior")}
 
 
 @lru_cache(maxsize=None)
@@ -58,7 +58,7 @@ def sincronizar_oro() -> None:
     with _candado:
         v = oro.version()
         if v != _version_oro:
-            for f in (_tabla, fig_paso, fig_mapa):
+            for f in (_tabla, fig_paso, fig_mapa, fig_explorar_balanza):
                 f.cache_clear()
             _version_oro = v
 
@@ -69,6 +69,12 @@ def _para_pagina(fig, alto=None):
     if alto:
         fig.update_layout(height=alto)
     return fig
+
+
+@lru_cache(maxsize=None)
+def fig_explorar_balanza():
+    """Balanza grande con deslizador de años y botón para animarla (4.apertura_exterior)."""
+    return _para_pagina(FIG["apertura_exterior"].figura_explorar(datos("apertura_exterior")), alto=620)
 
 
 @lru_cache(maxsize=None)
@@ -339,6 +345,7 @@ def _secciones(c) -> dict:
             _fuente("censos_economicos"),
             id_="censos"),
         **_secciones_yazira(),
+        **_seccion_apertura(),
     }
 
 
@@ -427,6 +434,58 @@ def _secciones_yazira() -> dict:
     }
 
 
+def _seccion_apertura() -> dict:
+    """La balanza con el mundo (4.apertura_exterior). Si su tabla de oro todavía no existe, se omite."""
+    try:
+        d = datos("apertura_exterior").sort_values("anio").reset_index(drop=True)
+    except Exception:
+        return {}
+    bajo = d.loc[d.comercio_mdd.idxmin()]
+    deficit = d.loc[d.saldo_mdd.idxmin()]
+    record = d.loc[d.exportaciones_mdd.idxmax()]
+    previo = d[d.anio == record.anio - 1]
+    alza = (f", {record.exportaciones_mdd / previo.exportaciones_mdd.iloc[0] - 1:.0%} más que el año anterior"
+            if len(previo) else "")
+    ult = d.iloc[-1]
+    n_deficit = int((d.saldo_mdd < 0).sum())
+    siempre = ("Todos los años la charola de lo que compra pesó más" if n_deficit == len(d)
+               else f"En {n_deficit} de {len(d)} años la charola de lo que compra pesó más")
+    return {
+        "apertura_exterior": _seccion(
+            _num("apertura_exterior"), "Efecto económico de la apertura al exterior", "La balanza con el mundo",
+            "Abrirse al exterior no es solo recibir inversión: es vender y comprar con el mundo. Cada balanza es un "
+            "año; en una charola va lo que Yucatán vende y en la otra lo que compra. Cada caja son mil millones de "
+            "dólares.",
+            _scrolly("apertura_exterior", [
+                (1, [html.H3(f"{int(bajo.anio)}: las dos charolas se vacían"),
+                     html.P(f"Con la pandemia, el comercio de Yucatán con el mundo bajó a {_n(bajo.comercio_mdd)} "
+                            f"mdd: vendió {_n(bajo.exportaciones_mdd)} y compró {_n(bajo.importaciones_mdd)}.")]),
+                (2, [html.H3(f"{int(deficit.anio)}: la balanza se va de lado"),
+                     html.P(f"Las compras saltaron a {_n(deficit.importaciones_mdd)} mdd y las ventas se quedaron "
+                            f"en {_n(deficit.exportaciones_mdd)}: el saldo más negativo del periodo, "
+                            f"{_n(-deficit.saldo_mdd)} mdd.")]),
+                (3, [html.H3(f"{int(record.anio)}: récord de ventas"),
+                     html.P(f"Yucatán vendió al mundo {_n(record.exportaciones_mdd)} mdd{alza}. Aun así compró "
+                            f"{_n(record.importaciones_mdd)}.")]),
+                (0, [html.H3("Una puerta mucho más grande que la inversión"),
+                     html.P(f"{siempre}. En {int(ult.anio)}, el comercio exterior del estado sumó "
+                            f"{_n(ult.comercio_mdd)} mdd"
+                            + (f", {ult.veces_ied:,.0f} veces la inversión extranjera que llegó ese año."
+                               if ult.ied_mdd == ult.ied_mdd else "."))]),
+            ]),
+            html.Div(className="explorar revelar", children=[
+                html.H3("Explora año por año"),
+                html.P("Mueve el deslizador o dale a Reproducir para ver cómo se inclina la balanza cada año. "
+                       "A la derecha, el saldo y cuántas veces cabe la inversión extranjera en ese comercio."),
+                html.Div(className="grafica", children=dcc.Graph(
+                    id="fig-apertura-explorar", figure=fig_explorar_balanza(),
+                    config=dict(displayModeBar=False, responsive=True))),
+            ]),
+            _fuente("apertura_exterior"),
+            id_="apertura"),
+    }
+
+
 # ------------------------------------------------------------------ las cuatro partes, cada una en su página
 # (subtema, número, título). Cada parte se muestra en la ficha de su subtema, /v/4/{subtema}.
 PARTES = [
@@ -437,6 +496,7 @@ PARTES = [
     ("pulso_ied", 5, "El pulso de la inversión extranjera"),
     ("promesa_resultado", 6, "Se prometieron empleos; ¿cuántos llegaron?"),
     ("remesas_ied", 7, "Sobres contra maletines"),
+    ("apertura_exterior", 8, "La balanza con el mundo"),
 ]
 
 
@@ -451,7 +511,8 @@ def _cierre():
                "frente al resto del país. El turismo, en cambio, creció año con año, y los negocios del estado "
                "se multiplicaron fuera de Mérida más rápido que dentro."),
         html.P("Los empleos que se anunciaron con esa inversión aparecen solo en parte en el empleo formal, y el "
-               "dinero que más llega de fuera no viene de empresas: viene en las remesas de los migrantes."),
+               "dinero que más llega de fuera no viene de empresas: viene en las remesas de los migrantes. Y la "
+               "puerta más grande hacia el mundo es el comercio, donde Yucatán compra más de lo que vende."),
         html.P(className="pie", children=(
             "Cifras de IED en millones de dólares; turismo y producción en pesos corrientes. Los datos se leen "
             "de las tablas de oro del equipo 4; la misma función de cada figura genera la imagen del ebook.")),
@@ -482,5 +543,5 @@ def _vincular_paso(subtema):
 
 
 for _subtema in ("ied_ranking_origen", "pulso_ied", "turismo_derrama", "censos_economicos", "promesa_resultado",
-                 "remesas_ied"):
+                 "remesas_ied", "apertura_exterior"):
     _vincular_paso(_subtema)

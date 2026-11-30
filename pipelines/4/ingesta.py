@@ -6,7 +6,7 @@
   como JSON con el enlace de cada cifra. No hay que subir nada a mano.
 - Data México (API pública de la Secretaría de Economía): se vuelve a consultar en cada corrida. Si la
   respuesta cambió, el objeto se reemplaza con la fecha del día: es la fuente en streaming del equipo
-  (IED trimestral de Yucatán y remesas de Banxico por entidad).
+  (IED trimestral de Yucatán, remesas de Banxico por entidad y comercio exterior mensual de Yucatán).
 
 Cada objeto guarda en sus metadatos: fecha-obtencion, origen y sha256. Es idempotente: un objeto que ya está en
 bronce con el mismo contenido no se vuelve a subir, y los de INEGI no se vuelven a descargar.
@@ -66,6 +66,8 @@ ARCHIVOS_API = {
     "datamexico/remesas_yucatan_anual.json":
         f"{DATAMEXICO}?cube=banxico_mun_income_remittances&drilldowns=Year,State&measures=Remittance+Amount"
         "&State=31",
+    "datamexico/comercio_exterior_yucatan.json":
+        f"{DATAMEXICO}?cube=economy_foreign_trade_ent&drilldowns=Month,Flow&measures=Trade+Value&State=31",
 }
 
 
