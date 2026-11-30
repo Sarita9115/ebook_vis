@@ -65,3 +65,63 @@ def expansion(src,dens):
     d=pd.DataFrame({'anio':list(URBANA),'hectareas':list(URBANA.values())}); d['cambio_desde_2000']=100*(d.hectareas/URBANA[2000]-1); d['poblacion_censal_municipios']=d.anio.map(metro);d['mapa_original_uri']=None;d.loc[d.anio==2020,'mapa_original_uri']=uri
     return d
 
+
+
+from collections import defaultdict
+import unicodedata
+
+
+def _clave_nombre(nombre):
+    if nombre == "Suma":
+        nombre = "Suma de Hidalgo"
+    return "".join(
+        letra for letra in unicodedata.normalize("NFD", nombre.casefold()) if letra.isalnum()
+    )
+
+
+def extraer_cuadro(pdf, municipios):
+    import pymupdf
+
+    filas = []
+    with pymupdf.open(pdf) as documento:
+        for pagina, esperadas, limite in [(402, 38, 696), (403, 39, 696), (404, 30, 580)]:
+            hoja = documento[pagina]
+            if "Cuadro 6.22" not in hoja.get_text():
+                raise ValueError(f"No se encontró el cuadro 6.22 en la página {pagina + 1}")
+            palabras = hoja.get_text("words")
+            alturas = sorted({round(y) for x, y, *_ in palabras if 58 <= x < 60 and 130 < y < limite})
+            alturas = [y for i, y in enumerate(alturas) if i == 0 or y - alturas[i-1] > 2]
+            if len(alturas) != esperadas:
+                raise ValueError(f"Número de renglones inesperado en página {pagina + 1}")
+            for altura in alturas:
+                renglon = defaultdict(list)
+                for x, palabra in sorted({
+                    (round(x, 1), palabra)
+                    for x, y, _, _, palabra, *_ in palabras
+                    if 58 <= x < 559 and abs(y - altura) < 1.5
+                }):
+                    columna = -1 if x < 140 else int((x - 140) // 60)
+                    previos = renglon[columna]
+                    if not any(palabra == anterior and abs(x - previo) < 0.5 for previo, anterior in previos):
+                        previos.append((x, palabra))
+                nombre = " ".join(palabra for _, palabra in renglon[-1])
+                valores = [int("".join(palabra for _, palabra in renglon[i])) for i in range(7)]
+                if valores[0] != sum(valores[1:3]) or valores[3] != sum(valores[4:6]):
+                    raise ValueError(f"Los subtotales del IEAEY no coinciden para {nombre}")
+                filas.append((nombre, *valores))
+
+    campos = ["nombre", "registrados", "registrados_hombres", "registradas_mujeres",
+              "adultos_alfabetizados", "alfabetizados_hombres", "alfabetizadas_mujeres",
+              "alfabetizadores"]
+    tabla = pd.DataFrame(filas, columns=campos)
+    estado, datos = tabla.iloc[0], tabla.iloc[1:].copy()
+    if estado["nombre"] != "Estado" or not datos[campos[1:]].sum().eq(estado[campos[1:]]).all():
+        raise ValueError("La suma de los municipios no coincide con el total publicado por el IEAEY")
+    claves = municipios.assign(nombre=municipios["municipio"].map(_clave_nombre))
+    datos["nombre"] = datos["nombre"].map(_clave_nombre)
+    datos = claves[["clave_municipio", "nombre"]].merge(
+        datos, on="nombre", how="outer", validate="one_to_one", indicator=True,
+    )
+    if not datos["_merge"].eq("both").all():
+        raise ValueError("El cuadro del IEAEY no coincide con el catálogo municipal")
+    return datos.drop(columns=["nombre", "_merge"]).assign(anio=2016)

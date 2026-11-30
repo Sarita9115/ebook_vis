@@ -25,3 +25,31 @@ def validar_tablas(t):
 def validar():
     from .oro import leer
     r=validar_tablas({k:leer('3.'+k) for k in a.IDS}); print('Validación oro:',r); return r
+
+
+def validar_tablas_josue(tablas):
+    from .oro import META_JOSUE
+
+    n, alfabetizacion = tablas["natalidad"], tablas["alfabetizacion"]
+    for slug, datos in tablas.items():
+        if (set(datos.clave_municipio) != a.CLAVES_JOSUE or not datos.viz_id.eq(f"3.{slug}").all()
+                or datos[["lat", "lon", "municipio", "fuente_primaria",
+                          "fuente_secundaria", "fecha_obtencion", "lectura"]].isna().any().any()):
+            raise ValueError(f"Claves, cartografía o metadatos incompletos: 3.{slug}")
+    if (len(n) != 106 * 16 * 12 or n.duplicated(["clave_municipio", "anio", "mes"]).any()
+            or set(n.anio) != set(range(2008, 2024)) or set(n.mes) != set(range(1, 13))
+            or not (n.nacimientos.ge(0) & n.nacimientos.mod(1).eq(0)).all()
+            or n.loc[n.anio.eq(2023), "nacimientos"].sum() != META_JOSUE["natalidad"][-1]):
+        raise ValueError("SINAC: periodos, conteos o cifra de control de 2023 inválidos")
+    if (len(alfabetizacion) != 106 or set(alfabetizacion.anio) != {2016}
+            or not (alfabetizacion.adultos_alfabetizados.ge(0) & alfabetizacion.adultos_alfabetizados.mod(1).eq(0)).all()
+            or alfabetizacion.adultos_alfabetizados.sum() != META_JOSUE["alfabetizacion"][-1]
+            or not (alfabetizacion.alfabetizados_hombres + alfabetizacion.alfabetizadas_mujeres).eq(alfabetizacion.adultos_alfabetizados).all()):
+        raise ValueError("IEAEY: cobertura, conteos o cifra de control de 2016 inválidos")
+    return {slug: len(datos) for slug, datos in tablas.items()}
+
+
+def validar_josue():
+    from .oro import META_JOSUE, leer_josue
+
+    return validar_tablas_josue({slug: leer_josue(slug) for slug in META_JOSUE})

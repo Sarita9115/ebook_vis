@@ -8,6 +8,11 @@ from sqlalchemy.engine import URL
 
 IDS=("crecimiento_densidad","ranking_crecimiento","poblacion_joven","expansion_merida")
 MANIFEST=json.loads(Path(__file__).with_name('fuentes.json').read_text(encoding='utf-8'))
+MANIFEST_JOSUE = {f['archivo']: f for f in MANIFEST if f.get('grupo') == 'josue'}
+MANIFEST = [f for f in MANIFEST if f.get('grupo') != 'josue']
+MAPA_JOSUE = "municipios_josue.geojson"
+CLAVES_JOSUE = {f"31{i:03d}" for i in range(1, 107)}
+
 BUCKET='bronze'
 
 def s3():

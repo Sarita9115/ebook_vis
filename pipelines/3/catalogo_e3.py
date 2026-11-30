@@ -80,3 +80,51 @@ def publicar():
             insert.to_sql('catalogo',con,schema='oro',if_exists='append',index=False)
         else: base.to_sql('catalogo',con,schema='oro',if_exists='fail',index=False)
     return {'detalle':len(d),'catalogo':len(base)}
+
+
+def publicar_josue():
+    from .oro import META_JOSUE, leer_josue
+    from .validacion import validar_tablas_josue
+
+    with a.motor().begin() as con:
+        tablas = {slug: leer_josue(slug, con) for slug in META_JOSUE}
+        validar_tablas_josue(tablas)
+        definicion = ", ".join(f'"{campo}" text' for campo in CAMPOS)
+        con.execute(text(f"CREATE TABLE IF NOT EXISTS oro.catalogo ({definicion})"))
+        for campo, tipo in EXTRA.items():
+            con.execute(text(f'ALTER TABLE oro.catalogo ADD COLUMN IF NOT EXISTS "{campo}" {tipo}'))
+        cols = {d["name"]: d for d in inspect(con).get_columns("catalogo", schema="oro")}
+        ids = {f"3.{slug}" for slug in META_JOSUE}
+        primarias = {a.MANIFEST_JOSUE[meta[4]]["enlace"] for meta in META_JOSUE.values()}
+        existentes = con.execute(text(
+            "SELECT viz_id,enlace FROM oro.catalogo WHERE equipo='3' AND papel='primaria'"
+        ))
+        for viz_id, enlace in existentes:
+            if viz_id not in ids and enlace in primarias:
+                raise ValueError(f"Fuente primaria repetida con {viz_id}: {enlace}")
+
+        filas = []
+        for slug, (titulo, _, institucion, lectura, archivo, referencia) in META_JOSUE.items():
+            datos = tablas[slug]
+            total = (datos.loc[datos.anio.eq(2023), "nacimientos"].sum() if slug == "natalidad"
+                     else datos.adultos_alfabetizados.sum())
+            for papel, nombre, esperado, observado in [
+                ("primaria", archivo, referencia, total),
+                ("secundaria", a.MAPA_JOSUE, 106, datos.clave_municipio.nunique()),
+            ]:
+                fuente = a.MANIFEST_JOSUE[nombre]
+                filas.append(dict(
+                    equipo="3", subtema=titulo, viz_id=f"3.{slug}", papel=papel,
+                    enlace=fuente["enlace"], valor_referencia=str(esperado), tolerancia="0",
+                    streaming=False if str(cols["streaming"]["type"]).upper() == "BOOLEAN" else "no",
+                    estado="validado_snapshot", formato=nombre.rsplit(".", 1)[1],
+                    peso_mb=fuente["bytes"] / 1_000_000, fecha_obtencion=fuente["fecha_obtencion"],
+                    responsable="Josué Chan", institucion=institucion, crs="EPSG:4326",
+                    confidencial="no", prefijo_bronce=fuente["objeto"].rsplit("/", 1)[0] + "/",
+                    valor_publicado=float(observado), motivos=lectura,
+                    fecha_validacion=pd.Timestamp.now(tz="UTC"),
+                ))
+        for viz_id in ids:
+            con.execute(text("DELETE FROM oro.catalogo WHERE viz_id=:id"), {"id": viz_id})
+        pd.DataFrame(filas).to_sql("catalogo", con, schema="oro", if_exists="append", index=False)
+    return {"catalogo": len(filas)}

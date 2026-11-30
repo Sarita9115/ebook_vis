@@ -78,5 +78,38 @@
     "bytes": 44,
     "sha256": "1c3a323f49a1e9673db65e3a82294644972f1c42bd033fa42e9de4029852386f",
     "objeto": "3/eic_tasas/fecha=2026-11-28/eic_tasas_peninsula.csv"
+  },
+  {
+    "archivo": "nacimientos-agregados.csv",
+    "dataset": "sinac_josue",
+    "enlace": "https://riisp.insp.mx/nada/files_nesstar/SINAC_Nacimientos/base/Base_Sinac_2008_2023.zip",
+    "fuente": "RIISP/INSP, agregados municipales de certificados SINAC",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 318844,
+    "sha256": "e88239ddae6294d165911bc8b09c43f66861001a22b40cd8985c0011c77eb2eb",
+    "objeto": "3/sinac_josue/fecha=2026-11-22/nacimientos-agregados.csv",
+    "grupo": "josue"
+  },
+  {
+    "archivo": "yuc-anuario-ieaey.pdf",
+    "dataset": "ieaey_josue",
+    "enlace": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/anuarios_2017/702825095116.pdf",
+    "fuente": "Registros administrativos del IEAEY reproducidos en el cuadro 6.22",
+    "fecha_obtencion": "2026-11-23",
+    "bytes": 9646767,
+    "sha256": "86605964f1cb90a86c23357960b3262193cce8547eda6e856783960fa53b6fbb",
+    "objeto": "3/ieaey_josue/fecha=2026-11-23/yuc-anuario-ieaey.pdf",
+    "grupo": "josue"
+  },
+  {
+    "archivo": "municipios_josue.geojson",
+    "dataset": "geometria_josue",
+    "enlace": "https://www.geoboundaries.org/api/current/gbOpen/MEX/ADM2/",
+    "fuente": "GeoBoundaries/Banco Mundial, límites municipales con claves del Gobierno de Yucatán",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 507944,
+    "sha256": "7f93d6ffb491015e90457d7d992d69fc56384630d2f8fed8b02548ca1066c961",
+    "objeto": "3/geometria_josue/fecha=2026-11-22/municipios_josue.geojson",
+    "grupo": "josue"
   }
 ]
