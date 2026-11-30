@@ -26,3 +26,14 @@ with DAG(dag_id='equipo_3',start_date=datetime(2026,11,19,tzinfo=timezone.utc),s
     validacion=tarea('validacion','validacion','validar')
     catalogo=tarea('catalogo','catalogo_e3','publicar')
     ingesta >> plata >> oro >> validacion >> catalogo
+
+    ingesta_josue = tarea('ingesta_josue', 'ingesta', 'ingerir_josue')
+    plata_josue = tarea('plata_josue', 'plata', 'construir_josue')
+    oro_josue = tarea('oro_josue', 'oro', 'construir_josue')
+    validacion_josue = tarea('validacion_josue', 'validacion', 'validar_josue')
+    catalogo_josue = tarea('catalogo_josue', 'catalogo_e3', 'publicar_josue')
+
+    ingesta_josue >> plata_josue >> oro_josue >> validacion_josue >> catalogo_josue
+
+    # El catálogo compartido se actualiza en secuencia.
+    catalogo >> catalogo_josue

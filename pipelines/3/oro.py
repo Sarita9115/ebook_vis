@@ -46,3 +46,63 @@ def leer(viz_id):
     df=a.leer_tabla(viz_id,'oro')
     if df.empty: raise ValueError('Tabla oro vacía '+viz_id)
     return df
+
+
+from .natalidad import preparar_oro
+
+META_JOSUE = {
+    "natalidad": (
+        "El pulso de Yucatán", "SINAC 2008–2023 (RIISP/INSP)", "INSP",
+        "Nacimientos certificados por año y municipio de residencia de la madre.",
+        "nacimientos-agregados.csv", 25318,
+    ),
+    "alfabetizacion": (
+        "La biblioteca de Yucatán", "IEAEY, cuadro 6.22 del Anuario 2017", "IEAEY",
+        "Adultos alfabetizados por el programa en 2016. El cuadro reproduce registros del IEAEY.",
+        "yuc-anuario-ieaey.pdf", 2279,
+    ),
+}
+
+
+def construir_josue():
+    from .validacion import validar_tablas_josue
+
+    with a.motor().begin() as con:
+        a.esquema(con, "oro")
+        mapa = a.leer_tabla("3.geometria_josue", "plata", con)
+        tablas = {}
+        for slug, (titulo, fuente, institucion, lectura, archivo, _) in META_JOSUE.items():
+            datos = a.leer_tabla(f"3.{slug}", "plata", con)
+            if slug == "natalidad":
+                datos = preparar_oro(datos, mapa)
+            else:
+                datos = datos.merge(mapa.drop(columns="geometry"), on="clave_municipio", validate="one_to_one")
+            tablas[slug] = datos.assign(
+                viz_id=f"3.{slug}", subtema=titulo, fuente_primaria=fuente,
+                fuente_secundaria=a.MANIFEST_JOSUE[a.MAPA_JOSUE]["fuente"], institucion=institucion,
+                fecha_obtencion=a.MANIFEST_JOSUE[archivo]["fecha_obtencion"], responsable="Josué Chan",
+                lectura=lectura,
+            )
+        resultado = validar_tablas_josue(tablas)
+        a.escribir(con, "3.geometria_josue", mapa, "oro")
+        for slug, datos in tablas.items():
+            a.escribir(con, f"3.{slug}", datos, "oro")
+    return resultado
+
+
+def leer_josue(slug, con=None):
+    if slug not in META_JOSUE:
+        raise ValueError(slug)
+    if con is None:
+        with a.motor().connect() as conexion:
+            return leer_josue(slug, conexion)
+    datos = a.leer_tabla(f"3.{slug}", "oro", con)
+    mapa = a.leer_tabla("3.geometria_josue", "oro", con)
+    if len(mapa) != 106 or set(mapa.clave_municipio) != a.CLAVES_JOSUE:
+        raise ValueError("El mapa publicado no incluye los 106 municipios")
+    features = [
+        {"type": "Feature", "id": clave, "properties": {}, "geometry": json.loads(geo)}
+        for clave, geo in mapa[["clave_municipio", "geometry"]].itertuples(index=False, name=None)
+    ]
+    datos.attrs["geojson"] = {"type": "FeatureCollection", "features": features}
+    return datos

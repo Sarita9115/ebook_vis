@@ -52,3 +52,43 @@ def construir():
                 con.execute(text(f'ALTER TABLE plata."3.{nombre}" ADD COLUMN IF NOT EXISTS geom geometry(Geometry,32616)'))
                 con.execute(text(f'UPDATE plata."3.{nombre}" SET geom=ST_GeomFromText(wkt_32616,32616)'))
     return {k:len(v) for k,v in tablas.items()}
+
+
+from shapely.geometry import MultiPolygon, mapping
+from shapely.geometry.polygon import orient
+from .ingesta import descargar_josue
+
+
+def geometria_josue(ruta):
+    registros = []
+    for feature in json.loads(ruta.read_text(encoding="utf-8"))["features"]:
+        clave = str(feature["id"])
+        geo = shape(feature["geometry"])
+        x0, y0, x1, y1 = geo.bounds
+        municipio = feature["properties"]["municipio"]
+        if (not municipio or geo.is_empty or geo.geom_type not in {"Polygon", "MultiPolygon"}
+                or not (-94 < x0 < x1 < -87 and 19 < y0 < y1 < 23)):
+            raise ValueError(f"Geometría WGS84 inválida: {clave}")
+        centro = geo.representative_point()
+        if geo.geom_type == "Polygon":
+            geo = orient(geo, sign=-1)
+        else:
+            geo = MultiPolygon([orient(p, sign=-1) for p in geo.geoms])
+        registros.append((clave, municipio, centro.y, centro.x, json.dumps(mapping(geo), separators=(",", ":"))))
+    mapa = pd.DataFrame(registros, columns=["clave_municipio", "municipio", "lat", "lon", "geometry"])
+    if len(mapa) != 106 or set(mapa.clave_municipio) != a.CLAVES_JOSUE:
+        raise ValueError("La cartografía debe incluir una geometría por cada municipio de Yucatán")
+    return mapa
+
+
+def construir_josue():
+    with descargar_josue(a.s3(), a.MANIFEST_JOSUE) as rutas:
+        mapa = geometria_josue(rutas[a.MAPA_JOSUE])
+        nacimientos = pd.read_csv(rutas["nacimientos-agregados.csv"], dtype={"clave_municipio": str})
+        alfabetizacion = ex.extraer_cuadro(rutas["yuc-anuario-ieaey.pdf"], mapa)
+    tablas = {"geometria_josue": mapa, "natalidad": nacimientos, "alfabetizacion": alfabetizacion}
+    with a.motor().begin() as con:
+        a.esquema(con, "plata")
+        for slug, datos in tablas.items():
+            a.escribir(con, f"3.{slug}", datos, "plata")
+    return {slug: len(datos) for slug, datos in tablas.items()}
