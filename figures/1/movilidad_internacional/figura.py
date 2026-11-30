@@ -42,6 +42,8 @@ def figura(datos) -> go.Figure:
 
     d = datos.copy()
     d["fecha"] = pd.to_datetime(d["fecha"])
+    d["fecha_texto"] = [f.strftime("%Y-%m-%d" if p == "dia" else "%Y-%m" if p == "mes" else "%Y")
+                         for f, p in zip(d["fecha"], d["precision"])]
     d["aliado"] = d["institucion_aliada"] + " · " + d["pais"]
     orden = list(d.sort_values("fecha")["aliado"].drop_duplicates())
     maximo = float(d["participantes_total"].max()) if d["participantes_total"].notna().any() else 1.0
@@ -54,7 +56,7 @@ def figura(datos) -> go.Figure:
             continue
         con_cifra = sub[sub["participantes_total"].notna()]
         sin_cifra = sub[sub["participantes_total"].isna()]
-        hover = ("<b>%{customdata[0]}</b><br>%{x|%d %b %Y}<br>Participantes: %{customdata[1]}<br>%{customdata[2]}"
+        hover = ("<b>%{customdata[0]}</b><br>%{customdata[3]}<br>Participantes: %{customdata[1]}<br>%{customdata[2]}"
                  "<extra></extra>")
         if not con_cifra.empty:
             fig.add_trace(go.Scatter(
@@ -62,7 +64,7 @@ def figura(datos) -> go.Figure:
                 marker=dict(size=con_cifra["participantes_total"], sizemode="area", sizeref=sizeref, sizemin=8,
                             color=color, opacity=0.8, line=dict(width=1, color="white")),
                 text=[f"{int(v)}" for v in con_cifra["participantes_total"]], textposition="middle right",
-                customdata=list(zip(con_cifra["titulo"], con_cifra["participantes_total"].astype(int), con_cifra["nota"])),
+                customdata=list(zip(con_cifra["titulo"], con_cifra["participantes_total"].astype(int), con_cifra["nota"], con_cifra["fecha_texto"])),
                 hovertemplate=hover,
             ))
         if not sin_cifra.empty:
@@ -70,7 +72,7 @@ def figura(datos) -> go.Figure:
                 x=sin_cifra["fecha"], y=sin_cifra["aliado"], mode="markers", name=ETIQUETA_SENTIDO[sentido],
                 legendgroup=sentido, showlegend=con_cifra.empty,
                 marker=dict(size=14, symbol="diamond-open", color=color, line=dict(width=2, color=color)),
-                customdata=list(zip(sin_cifra["titulo"], ["sin cifra publicada"] * len(sin_cifra), sin_cifra["nota"])),
+                customdata=list(zip(sin_cifra["titulo"], ["sin cifra publicada"] * len(sin_cifra), sin_cifra["nota"], sin_cifra["fecha_texto"])),
                 hovertemplate=hover,
             ))
 
@@ -82,7 +84,7 @@ def figura(datos) -> go.Figure:
         margin=dict(l=20, r=30, t=70, b=130), height=460, width=1000, plot_bgcolor="white",
         annotations=[dict(
             x=0, y=-0.42, xref="paper", yref="paper", xanchor="left", showarrow=False, align="left",
-            text="El área del círculo es proporcional al número de participantes que reporta la fuente. El rombo marca un convenio o un evento sin cifra.",
+            text="El área indica participantes del grupo reportado, no necesariamente todos de UPY.<br>El rombo indica ausencia de cifra. Fechas parciales: inicio del mes/año sólo para posicionar el punto.",
             font=dict(size=11, color="#555"),
         )],
     )

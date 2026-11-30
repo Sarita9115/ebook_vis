@@ -1,0 +1,22 @@
+# Servicios de prueba exclusivos; nunca usa datos, puertos ni volúmenes productivos.
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: equipo1_test
+      POSTGRES_PASSWORD: equipo1_test_local_only
+      POSTGRES_DB: equipo1_test
+    ports: ["127.0.0.1:15433:5432"]
+    tmpfs: ["/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equipo1_test -d equipo1_test"]
+      interval: 2s
+      retries: 20
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: equipo1_test
+      MINIO_ROOT_PASSWORD: equipo1_test_local_only
+    ports: ["127.0.0.1:19000:9000"]
+    tmpfs: ["/data"]
