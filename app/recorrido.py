@@ -75,7 +75,7 @@ CAPITULOS = [
             ("remesas_ied", "Sobres contra maletines"),
             ("ied_ranking_origen", "Un gran año no hace una tendencia"),
             ("turismo_derrama", "Mientras tanto, el turismo no se detuvo"),
-            ("apertura_exterior", "Efecto económico de la apertura al exterior"),
+            ("apertura_exterior", "La balanza con el mundo"),
         ],
     },
     {

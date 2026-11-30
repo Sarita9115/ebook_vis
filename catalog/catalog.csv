@@ -77,7 +77,8 @@ equipo,subtema,viz_id,papel,enlace,valor_referencia,tolerancia,streaming,estado
 4,"Turismo y derrama económica",4.turismo_derrama,secundaria,,,,no,pendiente
 4,"Turismo y derrama económica",4.turismo_derrama,secundaria,,,,no,pendiente
 4,"Turismo y derrama económica",4.turismo_derrama,secundaria,,,,no,pendiente
-4,"Efecto económico de la apertura al exterior",4.apertura_exterior,,,,,,pendiente
+4,"La balanza con el mundo: efecto económico de la apertura al exterior (2018-2025)",4.apertura_exterior,primaria,"https://www.economia.gob.mx/apidatamexico/tesseract/data.jsonrecords?cube=economy_foreign_trade_ent&drilldowns=Month,Flow&measures=Trade+Value&State=31",4558.47,0.02,no,borrador
+4,"La balanza con el mundo: efecto económico de la apertura al exterior (2018-2025)",4.apertura_exterior,secundaria,https://www.gob.mx/se/acciones-y-programas/competitividad-y-normatividad-inversion-extranjera-directa,108.1,0.05,no,borrador
 5,Treinta años aprendiendo,5.treinta_anos,primaria,https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=Educacion_Educacion_05_0f341dd6-e247-4d7f-b644-d74afd1e361f,,,no,pendiente de validar
 5,Treinta años aprendiendo,5.treinta_anos,secundaria,https://www.inegi.org.mx/contenidos/programas/ccpv/1990/tabulados/CPyV90_Nal_Caracteristicas_educativas.xlsx,,,no,pendiente de validar
 5,Treinta años aprendiendo,5.treinta_anos,secundaria,https://www.coneval.org.mx/Medicion/Documents/IRS_2020/IRS_ent_mun_2000_2020.zip,,,no,pendiente de validar
