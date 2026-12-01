@@ -56,10 +56,10 @@ equipo,subtema,viz_id,papel,enlace,valor_referencia,tolerancia,streaming,estado
 3,Expansión urbana en Mérida,3.expansion_merida,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198046,995129,0,no,pendiente_validacion_servidor
 3,Expansión urbana en Mérida,3.expansion_merida,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825003373,1955577,0,no,pendiente_validacion_servidor
 3,"Comparativa de población alfabetizada en los municipios de Yucatán",3.alfabetizacion,,,,,,pendiente
-3,"Evolución de la población con educación superior",3.educacion_superior,primaria,,79353,0,no,figura lista; falta validar
-3,"Evolución de la población con educación superior",3.educacion_superior,secundaria,https://anuario.anuies.mx/index.php,93345,0,no,figura lista; falta validar
-3,"Disponibilidad de instituciones educativas en Yucatán",3.instituciones_educativas,primaria,https://www.inegi.org.mx/app/descarga/?ti=6,1145,0,no,figura lista; falta validar
-3,"Disponibilidad de instituciones educativas en Yucatán",3.instituciones_educativas,secundaria,,1689,0,no,figura lista; falta validar
+3,"Evolución de la población con educación superior",3.educacion_superior,primaria,https://www.datos.gob.mx/dataset/registro_alumnado_personal_docente_educacion_basica_media_superior_formato_911/resource/b0a9ed9b-36be-4afd-9c95-b9a11a9d0ea8,16487,0,no,listo
+3,"Evolución de la población con educación superior",3.educacion_superior,secundaria,https://anuario.anuies.mx/,19679,0,no,listo
+3,"Disponibilidad de instituciones educativas en Yucatán",3.instituciones_educativas,primaria,https://www.inegi.org.mx/app/descarga/?ti=6,1145,0,no,listo
+3,"Disponibilidad de instituciones educativas en Yucatán",3.instituciones_educativas,secundaria,https://www.datos.gob.mx/dataset/catalogo_centros_trabajo_sep/resource/2b5ed83d-e705-454f-982e-d83c56486678,1689,0,no,listo
 4,"Inversión extranjera directa (IED) en Yucatán por país de origen",4.ied_por_pais,primaria,https://repodatos.atdt.gob.mx/api_update/secretaria_economia/inversion_extranjera_directa/b2026_01t_act_ef_origen.csv,1596.3,0.1,no,borrador
 4,"Inversión extranjera directa (IED) en Yucatán por país de origen",4.ied_por_pais,secundaria,https://ventanillaunica.economia.gob.mx/media/4T2025_Yucat%C3%A1n.pdf,,,no,borrador
 4,"Unidades económicas, empleo y producción en Yucatán (Censos Económicos 2019 y 2024)",4.censos_economicos,primaria,https://www.inegi.org.mx/contenidos/programas/ce/2024/datosabiertos/conjunto_de_datos_ce_yuc_2024_csv.zip,130438,0,no,borrador

@@ -119,6 +119,8 @@ CAPITULOS = [
 
 # Páginas que ya están registradas con su propia ruta.
 PAGINAS = {
+    ("3", "educacion_superior"): "/3/educacion_superior",
+    ("3", "instituciones_educativas"): "/3/instituciones_educativas",
     ("5", "treinta_anos"): "/5#treinta_anos",
     ("5", "pobreza_rezago"): "/5#pobreza_rezago",
     ("5", "la_casa_cambio"): "/5#la_casa_cambio",

@@ -100,6 +100,7 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags:ro
       - ./pipelines:/opt/airflow/pipelines:ro
+      - ./catalog:/opt/airflow/catalog:ro
       - ./datos:/opt/airflow/datos:ro
 
 volumes:
