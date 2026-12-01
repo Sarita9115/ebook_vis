@@ -92,7 +92,16 @@ def test_figuras_web_y_lectura_compartida(servicios):
     spec.loader.exec_module(pagina)
     for sub in fuentes.SUBTEMAS:
         layout = pagina.layout(slug=sub)
-        assert any(isinstance(hijo, dcc.Graph) for hijo in layout.children)
+        def contiene_grafica(nodo):
+            if isinstance(nodo, dcc.Graph):
+                return True
+            hijos = getattr(nodo, "children", None)
+            if hijos is None:
+                return False
+            if not isinstance(hijos, (list, tuple)):
+                hijos = [hijos]
+            return any(contiene_grafica(hijo) for hijo in hijos)
+        assert contiene_grafica(layout)
 
 def test_finanzas_contra_cifras_documentales(servicios):
     d = c.leer("oro", "1.financiamiento_infraestructura")
