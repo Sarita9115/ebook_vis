@@ -47,19 +47,20 @@ equipo,subtema,viz_id,papel,enlace,valor_referencia,tolerancia,streaming,estado
 3,Crecimiento poblacional en la península de Yucatán,3.ranking_crecimiento,primaria,https://www.inegi.org.mx/app/tabulados/interactivos/?pxq=Poblacion_Poblacion_03_304f9bc3-c135-4a2c-9600-8d27b69fa256,1.4,0,no,pendiente_validacion_servidor
 3,Crecimiento poblacional en la península de Yucatán,3.ranking_crecimiento,secundaria,https://www.datos.gob.mx/dataset/proyecciones-de-poblacion/resource/3c3092be-583e-4490-8c23-67ef9a64b198,1.241172,0.000001,no,pendiente_validacion_servidor
 3,Crecimiento poblacional en la península de Yucatán,3.ranking_crecimiento,secundaria,https://www.inegi.org.mx/temas/mg/,3,0,no,pendiente_validacion_servidor
-3,"Natalidad y crecimiento poblacional de los municipios de Yucatán",3.natalidad,primaria,https://riisp.insp.mx/nada/files_nesstar/SINAC_Nacimientos/base/Base_Sinac_2008_2023.zip,,,no,pendiente
-3,"Natalidad y crecimiento poblacional de los municipios de Yucatán",3.natalidad,secundaria,https://www.geoboundaries.org/api/current/gbOpen/MEX/ADM2/,,,no,pendiente
+3,Natalidad y crecimiento poblacional de los municipios de Yucatán,3.natalidad,primaria,https://riisp.insp.mx/nada/files_nesstar/SINAC_Nacimientos/base/Base_Sinac_2008_2023.zip,522965,0,no,pendiente_validacion_servidor
+3,Natalidad y crecimiento poblacional de los municipios de Yucatán,3.natalidad,secundaria,https://www.geoboundaries.org/api/current/gbOpen/MEX/ADM2/,106,0,no,pendiente_validacion_servidor
 3,Municipios con mayor concentración de población joven,3.poblacion_joven,primaria,https://www.datos.gob.mx/dataset/proyecciones-de-poblacion/resource/3c3092be-583e-4490-8c23-67ef9a64b198,627901,0,no,pendiente_validacion_servidor
 3,Municipios con mayor concentración de población joven,3.poblacion_joven,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198046,995129,0,no,pendiente_validacion_servidor
 3,Municipios con mayor concentración de población joven,3.poblacion_joven,secundaria,https://github.com/MacWilliXD/INEGI-geojson/blob/main/geojson_descargas/AGEM_31.geojson,106,0,no,pendiente_validacion_servidor
 3,Expansión urbana en Mérida,3.expansion_merida,primaria,https://doi.org/10.7764/eure.51.153.03,42186.63,0.005,no,pendiente_validacion_servidor
 3,Expansión urbana en Mérida,3.expansion_merida,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825198046,995129,0,no,pendiente_validacion_servidor
 3,Expansión urbana en Mérida,3.expansion_merida,secundaria,https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=702825003373,1955577,0,no,pendiente_validacion_servidor
-3,"Comparativa de población alfabetizada en los municipios de Yucatán",3.alfabetizacion,,,,,,pendiente
-3,"Evolución de la población con educación superior",3.educacion_superior,primaria,,79353,0,no,figura lista; falta validar
-3,"Evolución de la población con educación superior",3.educacion_superior,secundaria,https://anuario.anuies.mx/index.php,93345,0,no,figura lista; falta validar
-3,"Disponibilidad de instituciones educativas en Yucatán",3.instituciones_educativas,primaria,https://www.inegi.org.mx/app/descarga/?ti=6,1145,0,no,figura lista; falta validar
-3,"Disponibilidad de instituciones educativas en Yucatán",3.instituciones_educativas,secundaria,,1689,0,no,figura lista; falta validar
+3,Comparativa de población alfabetizada en los municipios de Yucatán,3.alfabetizacion,primaria,https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/anuarios_2017/702825095116.pdf#page=403,2279,0,no,pendiente_validacion_servidor
+3,Comparativa de población alfabetizada en los municipios de Yucatán,3.alfabetizacion,secundaria,https://www.geoboundaries.org/api/current/gbOpen/MEX/ADM2/,106,0,no,pendiente_validacion_servidor
+3,Evolución de la población con educación superior,3.educacion_superior,primaria,https://www.datos.gob.mx/dataset/registro_alumnado_personal_docente_educacion_basica_media_superior_formato_911/resource/793f5b9d-9fd0-43e2-a92b-0611fd56ce29,79353,0,no,pendiente_validacion_servidor
+3,Evolución de la población con educación superior,3.educacion_superior,secundaria,https://anuario.anuies.mx/index.php,93345,0,no,pendiente_validacion_servidor
+3,Disponibilidad de instituciones educativas en Yucatán,3.instituciones_educativas,primaria,https://www.inegi.org.mx/app/descarga/?ti=6,1145,0,no,pendiente_validacion_servidor
+3,Disponibilidad de instituciones educativas en Yucatán,3.instituciones_educativas,secundaria,https://www.datos.gob.mx/dataset/catalogo_centros_trabajo_sep/resource/2b5ed83d-e705-454f-982e-d83c56486678,1689,0,no,pendiente_validacion_servidor
 4,"Inversión extranjera directa (IED) en Yucatán por país de origen",4.ied_por_pais,primaria,https://repodatos.atdt.gob.mx/api_update/secretaria_economia/inversion_extranjera_directa/b2026_01t_act_ef_origen.csv,1596.3,0.1,no,borrador
 4,"Inversión extranjera directa (IED) en Yucatán por país de origen",4.ied_por_pais,secundaria,https://ventanillaunica.economia.gob.mx/media/4T2025_Yucat%C3%A1n.pdf,,,no,borrador
 4,"Unidades económicas, empleo y producción en Yucatán (Censos Económicos 2019 y 2024)",4.censos_economicos,primaria,https://www.inegi.org.mx/contenidos/programas/ce/2024/datosabiertos/conjunto_de_datos_ce_yuc_2024_csv.zip,130438,0,no,borrador
