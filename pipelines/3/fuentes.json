@@ -7,7 +7,9 @@
     "fecha_obtencion": "2026-11-22",
     "bytes": 13230365,
     "sha256": "a4c644f7157db6d909b4694d3915e1c23507c8bd4260233d5104022ff0edecbd",
-    "objeto": "3/censo_2010/fecha=2026-11-22/702825003373.pdf"
+    "objeto": "3/censo_2010/fecha=2026-11-22/702825003373.pdf",
+    "archivo_drive": "INEGI_Censo_Poblacion_Vivienda_2010_Yucatan_702825003373.pdf",
+    "zip_drive": "T3_Gael.zip"
   },
   {
     "archivo": "702825198046.pdf",
@@ -17,7 +19,9 @@
     "fecha_obtencion": "2026-11-22",
     "bytes": 18028559,
     "sha256": "1f5945fc7114e32931d51ebba1314e6081049f4d48d3ac0e71793d58837c9ec9",
-    "objeto": "3/censo_2020/fecha=2026-11-22/702825198046.pdf"
+    "objeto": "3/censo_2020/fecha=2026-11-22/702825198046.pdf",
+    "archivo_drive": "INEGI_Censo_Poblacion_Vivienda_2020_Yucatan_702825198046.pdf",
+    "zip_drive": "T3_Gael.zip"
   },
   {
     "archivo": "data-2026-11-22.csv",
@@ -27,7 +31,9 @@
     "fecha_obtencion": "2026-11-22",
     "bytes": 39688081,
     "sha256": "b43b7bd4b83a1686e6ed32238e069fd151312504bca7e15d9158f6524717111d",
-    "objeto": "3/conapo_municipios/fecha=2026-11-22/data-2026-11-22.csv"
+    "objeto": "3/conapo_municipios/fecha=2026-11-22/data-2026-11-22.csv",
+    "archivo_drive": "CONAPO_Poblacion_Municipal_1990_2040.csv",
+    "zip_drive": "T3_Gael.zip"
   },
   {
     "archivo": "conjunto_de_datos_eic2025_105_csv.zip",
@@ -37,7 +43,9 @@
     "fecha_obtencion": "2026-11-22",
     "bytes": 8292782,
     "sha256": "e6ad7e8f8661f414face015e50e8d95652ab07442e912c76191eefd77defa182",
-    "objeto": "3/eic_2025/fecha=2026-11-22/conjunto_de_datos_eic2025_105_csv.zip"
+    "objeto": "3/eic_2025/fecha=2026-11-22/conjunto_de_datos_eic2025_105_csv.zip",
+    "archivo_drive": "INEGI_Encuesta_Intercensal_2025_Conjunto_Datos_105.zip",
+    "zip_drive": "T3_Gael.zip"
   },
   {
     "archivo": "0250-7161-eure-51-153-1c.pdf",
@@ -47,7 +55,9 @@
     "fecha_obtencion": "2026-11-22",
     "bytes": 5909541,
     "sha256": "fdfae87fea22cd050791867121c59a3e911f7c921386a92e52de160bdfdd1b84",
-    "objeto": "3/eure_2025/fecha=2026-11-22/0250-7161-eure-51-153-1c.pdf"
+    "objeto": "3/eure_2025/fecha=2026-11-22/0250-7161-eure-51-153-1c.pdf",
+    "archivo_drive": "EURE_2025_Expansion_Urbana_Zona_Metropolitana_Merida.pdf",
+    "zip_drive": "T3_Gael.zip"
   },
   {
     "archivo": "municipios_yucatan_generalizados.geojson",
@@ -57,7 +67,9 @@
     "fecha_obtencion": "2026-11-22",
     "bytes": 42625,
     "sha256": "495533d55b77a04f5154fda204c6963bcca1857435b205601e6d5823807858a8",
-    "objeto": "3/geometria_municipal/fecha=2026-11-22/municipios_yucatan_generalizados.geojson"
+    "objeto": "3/geometria_municipal/fecha=2026-11-22/municipios_yucatan_generalizados.geojson",
+    "archivo_drive": "AUX_Geometria_Municipios_Yucatan_Simplificada.geojson",
+    "zip_drive": "T3_Gael.zip"
   },
   {
     "archivo": "estados_peninsula_generalizados.geojson",
@@ -67,7 +79,9 @@
     "fecha_obtencion": "2026-11-22",
     "bytes": 7584,
     "sha256": "0a44089d4e54295224e412b43d72ea5f9dfd5b11883651c8c7d90b56a8982e35",
-    "objeto": "3/geometria_estatal/fecha=2026-11-22/estados_peninsula_generalizados.geojson"
+    "objeto": "3/geometria_estatal/fecha=2026-11-22/estados_peninsula_generalizados.geojson",
+    "archivo_drive": "AUX_Geometria_Estados_Peninsula_Simplificada.geojson",
+    "zip_drive": "T3_Gael.zip"
   },
   {
     "archivo": "eic_tasas_peninsula.csv",
@@ -77,6 +91,92 @@
     "fecha_obtencion": "2026-11-28",
     "bytes": 44,
     "sha256": "1c3a323f49a1e9673db65e3a82294644972f1c42bd033fa42e9de4029852386f",
-    "objeto": "3/eic_tasas/fecha=2026-11-28/eic_tasas_peninsula.csv"
+    "objeto": "3/eic_tasas/fecha=2026-11-28/eic_tasas_peninsula.csv",
+    "archivo_drive": "AUX_INEGI_EIC_2025_Tasas_Crecimiento_Peninsula_Transcripcion.csv",
+    "zip_drive": "T3_Gael.zip"
+  },
+  {
+    "archivo": "nacimientos-agregados.csv",
+    "dataset": "sinac_josue",
+    "enlace": "https://riisp.insp.mx/nada/files_nesstar/SINAC_Nacimientos/base/Base_Sinac_2008_2023.zip",
+    "fuente": "RIISP/INSP SINAC 2008–2023 (agregado de Josué)",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 318844,
+    "sha256": "e88239ddae6294d165911bc8b09c43f66861001a22b40cd8985c0011c77eb2eb",
+    "objeto": "3/sinac_josue/fecha=2026-11-22/nacimientos-agregados.csv",
+    "archivo_drive": "3/sinac_josue/fecha=2026-11-22/nacimientos-agregados.csv",
+    "zip_drive": "datasets-josue.zip"
+  },
+  {
+    "archivo": "yuc-anuario-ieaey.pdf",
+    "dataset": "ieaey_josue",
+    "enlace": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/nueva_estruc/anuarios_2017/702825095116.pdf#page=403",
+    "fuente": "IEAEY, Anuario INEGI 2017 cuadro 6.22",
+    "fecha_obtencion": "2026-11-23",
+    "bytes": 9646767,
+    "sha256": "86605964f1cb90a86c23357960b3262193cce8547eda6e856783960fa53b6fbb",
+    "objeto": "3/ieaey_josue/fecha=2026-11-23/yuc-anuario-ieaey.pdf",
+    "archivo_drive": "3/ieaey_josue/fecha=2026-11-23/yuc-anuario-ieaey.pdf",
+    "zip_drive": "datasets-josue.zip"
+  },
+  {
+    "archivo": "municipios_josue.geojson",
+    "dataset": "geometria_josue",
+    "enlace": "https://www.geoboundaries.org/api/current/gbOpen/MEX/ADM2/",
+    "fuente": "GeoBoundaries, municipios simplificados de Yucatán",
+    "fecha_obtencion": "2026-11-22",
+    "bytes": 507944,
+    "sha256": "7f93d6ffb491015e90457d7d992d69fc56384630d2f8fed8b02548ca1066c961",
+    "objeto": "3/geometria_josue/fecha=2026-11-22/municipios_josue.geojson",
+    "archivo_drive": "3/geometria_josue/fecha=2026-11-22/municipios_josue.geojson",
+    "zip_drive": "datasets-josue.zip"
+  },
+  {
+    "archivo": "educacion_superior_escolarizada_2024_2025.csv",
+    "dataset": "sep_superior_joel",
+    "enlace": "https://www.datos.gob.mx/dataset/registro_alumnado_personal_docente_educacion_basica_media_superior_formato_911/resource/793f5b9d-9fd0-43e2-a92b-0611fd56ce29",
+    "fuente": "SEP, formato 911 superior escolarizada",
+    "fecha_obtencion": "2026-11-11",
+    "bytes": 2640708,
+    "sha256": "04846f3111148dfa48e4276361952205f84b9085c395952e8b9f90c912069005",
+    "objeto": "3/sep_superior_joel/fecha=2026-11-11/educacion_superior_escolarizada_2024_2025.csv",
+    "archivo_drive": "dasets/educacion_superior_escolarizada_2024_2025.csv",
+    "zip_drive": "dasets.zip"
+  },
+  {
+    "archivo": "base_anuario_2025-2026_2026-11-11.xlsx",
+    "dataset": "anuies_joel",
+    "enlace": "https://anuario.anuies.mx/index.php",
+    "fuente": "ANUIES, Anuario 2025–2026",
+    "fecha_obtencion": "2026-11-11",
+    "bytes": 5113,
+    "sha256": "03d1d4866414f95521559384a6142d99a69d6710f500716b89d738658c91d796",
+    "objeto": "3/anuies_joel/fecha=2026-11-11/base_anuario_2025-2026_2026-11-11.xlsx",
+    "archivo_drive": "dasets/base_anuario_2025-2026_2026-11-11.xlsx",
+    "zip_drive": "dasets.zip"
+  },
+  {
+    "archivo": "catalogo_centro_trabajo_31_csv.csv",
+    "dataset": "cct_joel",
+    "enlace": "https://www.datos.gob.mx/dataset/catalogo_centros_trabajo_sep/resource/2b5ed83d-e705-454f-982e-d83c56486678",
+    "fuente": "SEP, catálogo centros de trabajo Yucatán",
+    "fecha_obtencion": "2026-11-11",
+    "bytes": 6621332,
+    "sha256": "c72211bb2a756e33a83c7a083bd200a3bb4a57776e46a89f0c3612a9e2d8538c",
+    "objeto": "3/cct_joel/fecha=2026-11-11/catalogo_centro_trabajo_31_csv.csv",
+    "archivo_drive": "dasets/catalogo_centro_trabajo_31_csv.csv",
+    "zip_drive": "dasets.zip"
+  },
+  {
+    "archivo": "denue_31_csv.zip",
+    "dataset": "denue_joel",
+    "enlace": "https://www.inegi.org.mx/app/descarga/?ti=6",
+    "fuente": "INEGI DENUE 05-2026 Yucatán",
+    "fecha_obtencion": "2026-11-11",
+    "bytes": 10832360,
+    "sha256": "a47d4054f2cdeb5ebfce0da8ce1934cb830417174c504182b81964a329556536",
+    "objeto": "3/denue_joel/fecha=2026-11-11/denue_31_csv.zip",
+    "archivo_drive": "dasets/dasets/Disponibilidad de instituciones educativas en Yucatán/denue_31_csv.zip",
+    "zip_drive": "dasets.zip"
   }
 ]

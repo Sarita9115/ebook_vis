@@ -1,5 +1,5 @@
 """MinIO -> tablas limpias en plata. Temporal solo para parsers PDF/ZIP, nunca una fuente local."""
-import json,tempfile
+import json,tempfile,zipfile
 from pathlib import Path
 import pandas as pd
 from shapely.geometry import shape
@@ -8,6 +8,7 @@ from pyproj import Transformer
 from sqlalchemy import text
 from . import _almacen_e3 as a, extraccion as ex, extraccion_v2 as v2
 from .ingesta import obtener
+from . import natalidad, alfabetizacion, educacion_superior, instituciones_educativas
 
 # Los límites simplificados se reproyectan a UTM16N en plata.
 def geometria(path,campo):
@@ -35,7 +36,22 @@ def extraer(src):
     p=d.groupby(['CLAVE_ENT','ANO']).POB_TOTAL.sum().unstack(); p['conapo_tasa_anual_pct']=((p[2025]/p[2020])**.2-1)*100
     ranking['conapo_tasa_anual_pct']=ranking.cve_ent.astype(int).map(p.conapo_tasa_anual_pct)
     urb=ex.expansion(src,dens); mun=pd.DataFrame(v2.MUNICIPIOS_METRO,columns=['municipio','crecimiento_ha','area_urbana_2020'])
-    return {'censos':dens,'jovenes':joven,'eic_estados':ranking,'urbana_periodos':urb,'urbana_municipios':mun,'geometria_municipal':geometria(src/'municipios_yucatan_generalizados.geojson','cvegeo'),'geometria_estatal':geometria(src/'estados_peninsula_generalizados.geojson','cve_ent')}
+    municipios = alfabetizacion.catalogo_municipios(src/'municipios_josue.geojson')
+    nac = pd.read_csv(src/'nacimientos-agregados.csv', dtype={'clave_municipio':str})
+    nac['clave_municipio'] = nac.clave_municipio.str.zfill(5)
+    nac = natalidad.preparar_oro(nac, municipios).sort_values(['clave_municipio','anio','mes']).reset_index(drop=True)
+    # Guardar cada polígono solo una vez: evita replicar geometría 192 veces por municipio.
+    nac['geometry'] = nac.clave_municipio.map(municipios.set_index('clave_municipio').geometry)
+    nac.loc[nac.duplicated('clave_municipio'), 'geometry'] = None
+    alfa = alfabetizacion.construir_oro(src/'yuc-anuario-ieaey.pdf', municipios)
+    edu = educacion_superior.construir_oro(str(src/'educacion_superior_escolarizada_2024_2025.csv'), str(src/'base_anuario_2025-2026_2026-11-11.xlsx'), str(src/'catalogo_centro_trabajo_31_csv.csv'))
+    with zipfile.ZipFile(src/'denue_31_csv.zip') as z:
+        denue = src/'denue_inegi_31_.csv'
+        with z.open('conjunto_de_datos/denue_inegi_31_.csv') as origen, denue.open('wb') as destino:
+            import shutil
+            shutil.copyfileobj(origen, destino)
+    inst = instituciones_educativas.construir_oro(str(denue), str(src/'catalogo_centro_trabajo_31_csv.csv'))
+    return {'natalidad':nac,'alfabetizacion':alfa,'educacion_superior':edu,'instituciones_educativas':inst,'censos':dens,'jovenes':joven,'eic_estados':ranking,'urbana_periodos':urb,'urbana_municipios':mun,'geometria_municipal':geometria(src/'municipios_yucatan_generalizados.geojson','cvegeo'),'geometria_estatal':geometria(src/'estados_peninsula_generalizados.geojson','cve_ent')}
 
 def construir():
     cliente=a.s3()

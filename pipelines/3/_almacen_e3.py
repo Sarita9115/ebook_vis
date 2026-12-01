@@ -6,7 +6,7 @@ import pandas as pd
 from sqlalchemy import create_engine,text
 from sqlalchemy.engine import URL
 
-IDS=("crecimiento_densidad","ranking_crecimiento","poblacion_joven","expansion_merida")
+IDS=("crecimiento_densidad","ranking_crecimiento","poblacion_joven","expansion_merida","natalidad","alfabetizacion","educacion_superior","instituciones_educativas")
 MANIFEST=json.loads(Path(__file__).with_name('fuentes.json').read_text(encoding='utf-8'))
 BUCKET='bronze'
 

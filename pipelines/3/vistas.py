@@ -36,4 +36,6 @@ def construir(slug,datos=None,frame=None):
     if datos.empty: raise ValueError('No hay datos '+slug)
     f=modulo(slug).figura(datos)
     if not f.data: raise ValueError('Figura vacía '+slug)
+    if slug in ('alfabetizacion','educacion_superior','instituciones_educativas') and frame is None:
+        return f
     return seleccionar(f,frame)
