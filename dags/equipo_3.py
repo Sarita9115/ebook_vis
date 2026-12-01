@@ -1,11 +1,11 @@
-"""Equipo 3: cuatro subtemas de Gael. Todas las tareas ejecutan código real.
+"""Equipo 3: ocho subtemas. Todas las tareas ejecutan código real.
 No reemplazar un DAG que ya incluya los otros subtemas: integrar sus tareas.
 """
 from datetime import datetime, timedelta, timezone
 from airflow import DAG
 from airflow.operators.python import PythonVirtualenvOperator
 
-REQUIREMENTS = ['pandas==2.2.3','numpy>=1.26,<3','sqlalchemy>=2,<3','psycopg2-binary>=2.9,<3','boto3>=1.35,<2','PyMuPDF>=1.24,<2','shapely>=2,<3','pyproj>=3.6,<4']
+REQUIREMENTS = ['pandas==2.2.3','numpy>=1.26,<3','sqlalchemy>=2,<3','psycopg2-binary>=2.9,<3','boto3>=1.35,<2','PyMuPDF>=1.24,<2','shapely>=2,<3','pyproj>=3.6,<4','openpyxl>=3.1,<4']
 
 def ejecutar(modulo, funcion):
     import importlib, sys
