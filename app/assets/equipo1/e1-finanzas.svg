@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none">
+ <title>Un libro para leer los recursos</title>
+ <defs><pattern id="papel" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#67806c" opacity=".12"/></pattern></defs>
+ <path fill="#e8ede2" d="M0 0h560v440H0z"/><path fill="url(#papel)" d="M0 0h560v440H0z"/>
+ <circle cx="425" cy="95" r="43" fill="#e3c77f" opacity=".7"/>
+ <path d="M60 349h445v21H60z" fill="#bdcdb4"/><path d="M87 370v35m388-35v35" stroke="#7b9478" stroke-width="6"/>
+ <g stroke="#789078" stroke-width="2">
+  <path d="M105 212h88v118h-88z" fill="#fcf8ee"/><path d="M98 208h103v13H98z" fill="#7c9a80"/>
+  <path d="M123 238h16v23h-16zM159 238h16v23h-16zM123 282h16v23h-16zM159 282h16v23h-16z" fill="#abc2b1"/>
+ </g>
+ <path d="M198 324c39-7 75-3 94 9 24-13 74-17 119-5l-2-173c-42-10-84-7-116 8-28-19-72-24-112-15z" fill="#246653"/>
+ <path d="M191 312c38-5 76 0 102 14V170c-25-18-66-25-110-16z" fill="#fffbef" stroke="#849581" stroke-width="2"/>
+ <path d="M293 326c30-17 68-19 106-11l3-153c-44-9-76-3-109 8z" fill="#f4eedb" stroke="#849581" stroke-width="2"/>
+ <path d="M293 174v145" stroke="#c9c5af" stroke-width="2"/>
+ <g stroke="#c3cbb8" stroke-width="2" stroke-linecap="round">
+  <path d="M208 198l60 5M208 225l60 5M209 252l59 5M209 279l59 5M320 203l61-6M320 230l60-6M320 257l59-6M320 284l58-6"/>
+ </g>
+ <path d="M260 168v49l-10-7-9 6v-53" fill="#c7a459"/>
+ <path d="M353 120l12-14 65 60-12 14z" fill="#b66a29"/><path d="M418 180l17 3-5-17" fill="#e1c19b"/>
+ <path d="M433 180l2 3" stroke="#384b41" stroke-width="3"/>
+ <g fill="#cfb064" stroke="#a88c4d" stroke-width="2">
+  <path d="M425 314h53v20h-53z"/><ellipse cx="451.5" cy="314" rx="26.5" ry="8"/><ellipse cx="451.5" cy="334" rx="26.5" ry="8"/>
+  <path d="M432 291h53v19h-53z"/><ellipse cx="458.5" cy="291" rx="26.5" ry="8"/><ellipse cx="458.5" cy="310" rx="26.5" ry="8"/>
+ </g>
+ <path d="M77 148c25-22 47-22 67-7M357 64c16-14 33-14 48-3" stroke="#bbcbbb" stroke-width="3" stroke-linecap="round"/>
+ <text x="280" y="98" fill="#52755e" font-family="Georgia,serif" font-size="18" text-anchor="middle" letter-spacing="4">MEMORIA UPY</text>
+</svg>

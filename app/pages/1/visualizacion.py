@@ -22,6 +22,12 @@ def layout(slug=None, **_):
     titulo = ficha("1", slug)[2]
     try:
         datos, catalogo, control = lectura.leer(slug)
+        if slug in ("trayectoria_estudiantil", "financiamiento_infraestructura"):
+            spec_paneles = importlib.util.spec_from_file_location(
+                "equipo1_paneles_web", RAIZ / "app/historias/equipo1_paneles.py")
+            paneles = importlib.util.module_from_spec(spec_paneles)
+            spec_paneles.loader.exec_module(paneles)
+            return paneles.pagina(slug, datos, catalogo, control)
         grafica = lectura.figura(slug, datos)
     except (LookupError, SQLAlchemyError):
         return html.Div([html.A("Volver al recorrido", href="/"), html.H1(titulo),

@@ -1,83 +1,120 @@
-"""Trayectoria estudiantil: matrícula, composición por programa y egreso.
+"""Matrícula UPY: exploración web y figura completa para exportación.
 
-viz_id: 1.trayectoria_estudiantil
-
-Columnas de `datos`: tipo, categoria, valor, periodo. Valores admitidos en tipo:
-matricula_programa, matricula_total, sexo, egresados.
-Lee la serie ANUIES de oro y distingue la cifra contextual de la Gaceta 2023.
+Gaceta es contexto separado de ANUIES; egreso es un conteo independiente,
+nunca el denominador de composición por sexo. Todas las cifras vienen de oro.
 """
-
+from textwrap import wrap
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+TINTA = "#253c35"
+VERDE = "#246653"
+VIOLETA = "#6252a0"
+AMBAR = "#b66a29"
 
-def figura(datos=None) -> go.Figure:
-    """Construye una figura con los datos de matrícula y egreso disponibles."""
-    if datos is None or (hasattr(datos, "empty") and datos.empty):
+
+def _datos(datos):
+    if datos is None or len(datos) == 0:
         raise ValueError("Se requiere la tabla de oro publicada; no hay datos de respaldo.")
-    else:
-        df = datos.copy() if hasattr(datos, "copy") else pd.DataFrame(datos)
-        requeridas = {"tipo", "categoria", "valor", "periodo"}
-        faltantes = requeridas.difference(df.columns)
-        if faltantes:
-            raise ValueError(f"A datos le faltan columnas: {', '.join(sorted(faltantes))}")
+    d = datos.copy() if hasattr(datos, "columns") else pd.DataFrame(datos)
+    if not {"tipo", "categoria", "valor", "periodo"}.issubset(d):
+        raise ValueError("Faltan columnas de la tabla de trayectoria estudiantil")
+    return d
 
-    programas = df[df["tipo"] == "matricula_programa"].copy()
-    totales = df[df["tipo"].isin(["matricula_total", "matricula_contexto"])].copy()
-    sexos = df[df["tipo"] == "sexo"].copy()
-    egresados = df[df["tipo"] == "egresados"]
-    anio = programas["periodo"].max()
 
-    fig = make_subplots(
-        rows=1, cols=3,
-        subplot_titles=(f"Matrícula por programa ({anio})", "Registros de matrícula", f"Composición por sexo ({anio})"),
-        specs=[[{"type": "xy"}, {"type": "xy"}, {"type": "domain"}]],
-        column_widths=[0.39, 0.30, 0.31], horizontal_spacing=0.11,
-    )
-    programas = programas.sort_values("valor")
-    fig.add_trace(go.Bar(
-        x=programas["valor"], y=programas["categoria"], orientation="h",
-        marker_color="#6D28D9", text=programas["valor"], textposition="outside",
-        hovertemplate="%{y}: %{x} estudiantes<extra></extra>", name="Matrícula por programa",
-    ), row=1, col=1)
-    totales = totales.sort_values("categoria")
-    fig.add_trace(go.Bar(
-        x=totales["categoria"], y=totales["valor"],
-        marker_color=["#F59E0B" if tipo == "matricula_contexto" else "#0F766E" for tipo in totales["tipo"]],
-        text=totales["valor"], textposition="outside",
-        customdata=totales["fuente_id"].map({"matricula": "Data México · ANUIES", "gaceta": "Gaceta SIIDETEY"}),
-        hovertemplate="%{x}: %{y} estudiantes<br>Fuente: %{customdata}<extra></extra>",
-        name="Matrícula reportada",
-    ), row=1, col=2)
-    if not sexos.empty:
-        fig.add_trace(go.Pie(
-            labels=sexos["categoria"], values=sexos["valor"], hole=0.58,
-            marker=dict(colors=["#6D28D9", "#F59E0B"]),
-            textinfo="label+percent", hovertemplate="%{label}: %{value} (%{percent})<extra></extra>",
-            showlegend=False,
-        ), row=1, col=3)
-    if egresados.empty:
-        raise ValueError("Falta la serie de egreso de oro")
-    anio_egreso = egresados["periodo"].max()
-    total_egresados = int(egresados.loc[egresados["periodo"].eq(anio_egreso), "valor"].iloc[0])
-    centro = sum(fig.data[-1].domain.x) / 2 if not sexos.empty else 0.84
-    fig.add_annotation(x=centro, y=0.5, xref="paper", yref="paper", showarrow=False,
-                       xanchor="center", yanchor="middle",
-                       text=f"<b>{total_egresados}</b><br>egresados reportados<br>en {anio_egreso}",
-                       font=dict(size=14, color="#334155"), align="center")
+def _base(fig, alto=370, izquierda=48):
     fig.update_layout(
-        title=dict(text="Trayectoria estudiantil en la UPY: matrícula y egreso", x=0.02),
-        template="plotly_white", height=500, margin=dict(l=30, r=35, t=105, b=105),
-        showlegend=False,
-        annotations=list(fig.layout.annotations) + [dict(
-            x=0.01, y=-0.23, xref="paper", yref="paper", showarrow=False,
-            text="Data México: serie ANUIES. El registro de 530 alumnos de la Gaceta 2023 es contexto documental y no pertenece a la misma serie anual.",
-            font=dict(size=10, color="#475569"), align="left",
-        )],
+        template="plotly_white", autosize=True, height=alto,
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Source Sans 3, Arial, sans-serif", size=13, color=TINTA),
+        margin=dict(l=izquierda, r=40, t=30, b=55), showlegend=False,
+        hoverlabel=dict(bgcolor="#fffdf7", font_size=14), dragmode=False,
     )
-    fig.update_xaxes(title_text="Estudiantes", row=1, col=1, showgrid=True, gridcolor="#E2E8F0")
-    fig.update_xaxes(range=[0, float(programas["valor"].max()) * 1.18], row=1, col=1)
-    fig.update_yaxes(title_text="", row=1, col=1)
-    fig.update_yaxes(title_text="Estudiantes", row=1, col=2, showgrid=True, gridcolor="#E2E8F0")
+    fig.update_xaxes(showgrid=False, zeroline=False, fixedrange=True)
+    fig.update_yaxes(gridcolor="#e3e7df", zeroline=False, fixedrange=True)
+    return fig
+
+
+def vistas(datos):
+    """Tres vistas independientes para pestañas y pantallas estrechas."""
+    d = _datos(datos)
+    total = d[d.tipo.eq("matricula_total")].sort_values("periodo")
+    if total.empty:
+        raise ValueError("Falta la serie ANUIES de matrícula")
+    evolucion = _base(go.Figure(go.Scatter(
+        x=total.periodo.astype(str), y=total.valor, mode="lines+markers+text",
+        line=dict(color=VERDE, width=4),
+        marker=dict(size=10, color=VERDE, line=dict(color="white", width=2)),
+        fill="tozeroy", fillcolor="rgba(36,102,83,0.08)",
+        text=total.valor.map(lambda v: f"{v:,.0f}"), textposition="top center",
+        textfont=dict(size=15, color=TINTA), cliponaxis=False,
+        hovertemplate="<b>%{x}</b><br>%{y:,.0f} estudiantes matriculados<br>ANUIES · Data México<extra></extra>",
+    )))
+    evolucion.update_xaxes(type="category", title_text="Año publicado")
+    evolucion.update_yaxes(title_text="Estudiantes", range=[0, float(total.valor.max()) * 1.23])
+
+    programas = d[d.tipo.eq("matricula_programa")]
+    anio = programas.periodo.max()
+    programas = programas[programas.periodo.eq(anio)].sort_values("valor")
+    barras = _base(go.Figure(go.Bar(
+        x=programas.valor, y=["<br>".join(wrap(str(s), 20)) for s in programas.categoria],
+        orientation="h", marker_color=VERDE, width=0.52,
+        text=programas.valor.map(lambda v: f"{v:,.0f}"),
+        textposition="outside", textfont=dict(size=16), cliponaxis=False,
+        customdata=programas.categoria,
+        hovertemplate="<b>%{customdata}</b><br>%{x:,.0f} estudiantes<extra></extra>",
+    )), izquierda=135)
+    barras.update_xaxes(title_text="Estudiantes", range=[0, float(programas.valor.max()) * 1.25],
+                        showgrid=True, gridcolor="#e3e7df")
+    barras.update_yaxes(showgrid=False, automargin=True)
+
+    sexo = d[d.tipo.eq("sexo")]
+    sexo = sexo[sexo.periodo.eq(sexo.periodo.max())].sort_values("categoria")
+    composicion = _base(go.Figure(go.Bar(
+        x=sexo.valor, y=sexo.categoria, orientation="h", width=0.45,
+        marker_color=[VIOLETA, AMBAR][:len(sexo)],
+        text=[f"{v:,.0f} · {v / sexo.valor.sum():.1%}" for v in sexo.valor],
+        textposition="outside", cliponaxis=False,
+        hovertemplate="<b>%{y}</b><br>%{x:,.0f} estudiantes<extra></extra>",
+    )), alto=300, izquierda=78)
+    composicion.update_xaxes(title_text="Estudiantes matriculados",
+                             range=[0, float(sexo.valor.max()) * 1.4],
+                             showgrid=True, gridcolor="#e3e7df")
+    composicion.update_yaxes(showgrid=False)
+    return {"evolucion": evolucion, "programas": barras, "composicion": composicion}
+
+
+def figura(datos=None):
+    """Versión apilada: conserva las tres lecturas en la exportación."""
+    d = _datos(datos)
+    v = vistas(d)
+    anio = d.loc[d.tipo.eq("matricula_programa"), "periodo"].max()
+    fig = make_subplots(rows=3, cols=1, vertical_spacing=0.13,
+                        subplot_titles=("Matrícula ANUIES", f"Por programa · {anio}",
+                                        f"Composición por sexo · {anio}"))
+    for i, grafica in enumerate(v.values(), 1):
+        for trace in grafica.data:
+            fig.add_trace(trace, row=i, col=1)
+    _base(fig, alto=1150, izquierda=165)
+    fig.update_xaxes(type="category", row=1, col=1)
+    fig.update_yaxes(range=v["evolucion"].layout.yaxis.range, row=1, col=1)
+    fig.update_xaxes(range=v["programas"].layout.xaxis.range,
+                     showgrid=True, gridcolor="#e3e7df", row=2, col=1)
+    fig.update_xaxes(range=v["composicion"].layout.xaxis.range,
+                     showgrid=True, gridcolor="#e3e7df", row=3, col=1)
+    fig.update_yaxes(showgrid=False, row=2, col=1)
+    fig.update_yaxes(showgrid=False, row=3, col=1)
+    egreso = d[d.tipo.eq("egresados")].sort_values("periodo").iloc[-1]
+    contexto = d[d.tipo.eq("matricula_contexto")]
+    nota = f"Egreso ANUIES {egreso.periodo}: {egreso.valor:,.0f} personas; conteo independiente de matrícula."
+    if not contexto.empty:
+        c = contexto.sort_values("periodo").iloc[-1]
+        nota += f"<br>Gaceta {c.periodo}: {c.valor:,.0f} alumnos; contexto de otra fuente, fuera de la serie."
+    fig.update_layout(title=dict(text="Trayectoria estudiantil · Memoria UPY", x=0.03),
+                      paper_bgcolor="#fffdf8", plot_bgcolor="#fffdf8",
+                      font_family="DejaVu Sans, Arial, sans-serif",
+                      margin=dict(l=165, r=110, t=115, b=130))
+    fig.add_annotation(x=0, y=-0.12, xref="paper", yref="paper", text=nota,
+                       showarrow=False, align="left", xanchor="left", font_size=12)
     return fig
