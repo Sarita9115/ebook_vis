@@ -1,4 +1,4 @@
-"""Presentación exclusiva de matrícula y finanzas; lee una captura de oro.
+"""Marco editorial de UPY y presentación de matrícula y finanzas.
 
 Sin callbacks de escritura ni consultas adicionales. Las pestañas contienen
 figuras de la misma versión recibida por la página y funcionan en el cliente.
@@ -157,6 +157,11 @@ def pagina(slug, datos, catalogo, control):
     if slug not in SLUGS:
         raise ValueError("Este diseño sólo corresponde a matrícula y finanzas")
     p = _matricula(datos) if slug == SLUGS[0] else _finanzas(datos)
+    return marco(p, datos, catalogo, control)
+
+
+def marco(p, datos, catalogo, control):
+    """Marco editorial común. La configuración de las vistas 2 y 3 se conserva."""
     c = control.iloc[0]
     enlaces = [html.Li([
         html.Span(f.papel.capitalize(), className="e1-source-role"),
@@ -180,11 +185,11 @@ def pagina(slug, datos, catalogo, control):
         ], className="e1-hero"),
         html.Section(p["tarjetas"], className="e1-kpis", **{"aria-label": "Cifras destacadas"}),
         html.Section([html.Div([html.Span("MIRA MÁS DE CERCA", className="e1-overline"),
-            html.H2("Una pregunta, distintas miradas."),
-            html.P("Elige una vista para explorar los datos.")], className="e1-section-heading"), p["tabs"]], className="e1-explore"),
+            html.H2(p.get("explora_titulo", "Una pregunta, distintas miradas.")),
+            html.P(p.get("explora_texto", "Elige una vista para explorar los datos."))], className="e1-section-heading"), p["tabs"]], className="e1-explore"),
         *p["contexto"], tecnico,
         html.Nav([html.A([html.Span("← ANTERIOR"), html.Strong(p["anterior"][1])], href="/1/" + p["anterior"][0]),
                   html.A([html.Span("SIGUIENTE →"), html.Strong(p["siguiente"][1])], href="/1/" + p["siguiente"][0])],
                  className="e1-bottomnav", **{"aria-label": "Otras visualizaciones del equipo 1"}),
         html.Footer("Memoria UPY · Hitos y cifras documentados", className="e1-footer"),
-    ], className="e1-paneles")
+    ], className=p.get("clase", "e1-paneles"))

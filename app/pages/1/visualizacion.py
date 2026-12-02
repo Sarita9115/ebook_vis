@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 import dash
-from dash import dcc, html
+from dash import html
 from sqlalchemy.exc import SQLAlchemyError
 try:
     from app.recorrido import ficha
@@ -28,20 +28,11 @@ def layout(slug=None, **_):
             paneles = importlib.util.module_from_spec(spec_paneles)
             spec_paneles.loader.exec_module(paneles)
             return paneles.pagina(slug, datos, catalogo, control)
-        grafica = lectura.figura(slug, datos)
+        spec_estaciones = importlib.util.spec_from_file_location(
+            "equipo1_estaciones_web", RAIZ / "app/historias/equipo1_estaciones.py")
+        estaciones = importlib.util.module_from_spec(spec_estaciones)
+        spec_estaciones.loader.exec_module(estaciones)
+        return estaciones.pagina(slug, datos, catalogo, control)
     except (LookupError, SQLAlchemyError):
         return html.Div([html.A("Volver al recorrido", href="/"), html.H1(titulo),
                          html.P("Esta visualización aún no tiene una versión publicada disponible. Ejecuta el DAG del equipo 1 o revisa sus logs.")], className="indice")
-    fuentes = [html.Li([f"{f.papel.capitalize()} · {f.institucion}: ",
-                        html.A(f.url, href=f.url, target="_blank", rel="noopener noreferrer")]) for f in catalogo.itertuples()]
-    c = control.iloc[0]
-    return html.Div([
-        html.A("Volver al recorrido", href="/"), html.P("6 · La universidad en ese tiempo", className="kicker"),
-        html.H1(titulo), dcc.Graph(figure=grafica, responsive=True, config={"displaylogo": False}),
-        html.P("Hitos y cifras documentados; no constituyen un padrón exhaustivo de la UPY. Las fechas parciales se identifican en cada figura."),
-        html.P(f"Fuentes obtenidas (UTC): {datos.fecha_obtencion.min()[:10]}. Responsable: Equipo 1 · Memoria UPY."),
-        html.P(f"Control: {c.metrica} = {c.observado:g} {c.unidad}; referencia {c.referencia:g} ± {c.tolerancia:g}."),
-        html.P(f"Validación: {c.fecha_validacion[:10]}. Captura: {c.version[:12]}."),
-        html.P("Trayectoria estudiantil se consulta diariamente en la API de Data México; la periodicidad de los datos depende de ANUIES. Las demás fuentes son documentales."),
-        html.H2("Fuentes"), html.Ul(fuentes),
-    ], className="indice")
