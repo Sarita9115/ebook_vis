@@ -7,7 +7,9 @@ on:
       - 'tests/equipo1/**'
       - 'app/pages/1/**'
       - 'app/historias/equipo1_paneles.py'
+      - 'app/historias/equipo1_estaciones.py'
       - 'app/assets/equipo1_paneles.css'
+      - 'app/assets/equipo1_estaciones.css'
       - 'app/assets/equipo1/**'
       - 'dags/equipo_1.py'
       - 'requirements*.txt'
@@ -25,5 +27,5 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements-equipo1-test.txt
-      - run: python -m compileall -q pipelines/1 figures/1 app/pages/1 app/historias/equipo1_paneles.py dags/equipo_1.py
+      - run: python -m compileall -q pipelines/1 figures/1 app/pages/1 app/historias/equipo1_paneles.py app/historias/equipo1_estaciones.py dags/equipo_1.py
       - run: python -m pytest tests/equipo1 -q
